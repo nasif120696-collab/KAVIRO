@@ -677,7 +677,98 @@ body:not([data-view=check]) .wi{display:none}
 .wi-out{font-size:.84rem;font-weight:600}
 .wi-out b{color:var(--red);font-size:1rem}
 #refslip{display:none}
-@media print{body *{visibility:hidden}#refslip,#refslip *{visibility:visible}#refslip{display:block!important;position:absolute;left:0;top:0;width:100%;padding:28px}}
+#kiosk-print{display:none}
+@media print{
+ @page{size:A4 portrait;margin:10mm}
+ html,body{height:auto!important;overflow:visible!important}
+ body *{visibility:hidden!important}
+ body.print-referral #refslip,body.print-referral #refslip *,
+ body.print-kiosk #kiosk-print,body.print-kiosk #kiosk-print *{visibility:visible!important}
+ body.print-diagnostic #diagnostic-summary-card,body.print-diagnostic #diagnostic-summary-card *{visibility:visible!important}
+ body.print-referral #refslip,body.print-kiosk #kiosk-print{
+  display:block!important;position:fixed;left:0;top:0;width:100%;margin:0;
+  padding:0;box-sizing:border-box
+ }
+ body.print-referral #refslip{padding:28px}
+ body.print-diagnostic #diagnostic-summary-card{
+  display:block!important;position:fixed;left:0;top:0;width:100%;margin:0;
+  padding:0;box-sizing:border-box
+ }
+ .print-sheet{width:100%;max-height:277mm;overflow:hidden;box-sizing:border-box;padding:0!important;border:0!important;background:#fff!important;box-shadow:none!important;font:10pt/1.35 Arial,"Hind Siliguri",sans-serif;color:#111}
+ .print-sheet h1{font-size:17pt;margin:0 0 4mm}
+ .print-sheet h2{font-size:11pt;margin:4mm 0 1mm}
+ .print-sheet .print-meta{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+ .print-sheet .print-field{border:1px solid #999;padding:2mm;overflow-wrap:anywhere}
+ .print-sheet ul{margin:1mm 0 2mm;padding-left:5mm}
+ .print-sheet li{margin:0 0 1mm}
+ .print-sheet .print-disclaimer{border-top:1px solid #777;padding-top:2mm;font-weight:700}
+}
+#business.show{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto;padding:clamp(12px,2vw,24px)}
+#business .business-head h2{margin:0 0 5px}
+#business .business-head p{margin:0;opacity:.78}
+#business .business-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#business .business-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:clamp(16px,2vw,24px)}
+#business .business-card h3,#business .business-card p{margin:0}
+#business .business-card label,#meds .refill-tools label{font-size:.82rem;font-weight:700}
+#business .business-card input,#business .business-card select,
+#meds .refill-tools input,#meds .refill-tools select{
+ width:100%;box-sizing:border-box;border:1px solid rgba(142,152,157,.9);border-radius:10px;
+ padding:10px 12px;background:rgba(255,255,255,.82);color:var(--ink);font:inherit
+}
+#business .business-card input:focus,#business .business-card select:focus,
+#meds .refill-tools input:focus,#meds .refill-tools select:focus{outline:2px solid var(--red);outline-offset:1px}
+.business-status{min-height:1.3em;font-size:.84rem;font-weight:600}
+.business-disclaimer{font-size:.76rem;line-height:1.45;border-top:1px solid rgba(17,19,21,.12);padding-top:8px}
+.camp-counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.camp-counts div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border:1px solid var(--sage);border-radius:10px}
+.camp-counts b{font-size:1.35rem}
+.refill-tools{margin-top:14px;padding:12px;border:1px solid rgba(17,19,21,.14);border-radius:14px;background:rgba(255,255,255,.48)}
+.refill-tools summary{cursor:pointer;font-weight:700}
+.refill-form{display:grid;gap:8px;margin-top:12px}
+.refill-list{display:grid;gap:8px;margin:10px 0 0;padding:0;list-style:none}
+.refill-item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px;border:1px solid rgba(17,19,21,.12);border-radius:10px}
+.refill-item.due{border-color:var(--red);background:rgba(122,21,30,.06)}
+.refill-item span{display:block;font-size:.8rem}
+.refill-item .btn{flex:none;padding:7px 10px;font-size:.75rem}
+@media(max-width:900px){#business .business-grid{grid-template-columns:1fr}}
+#diagnostics.show{display:flex;flex-direction:column;gap:14px;min-height:0;overflow:auto;padding:clamp(12px,2vw,24px)}
+#diagnostics .diagnostic-head h2,#diagnostics .diagnostic-head p{margin:0}
+#diagnostics .diagnostic-head{display:flex;flex-direction:column;gap:6px}
+#diagnostics .diagnostic-head p{opacity:.78}
+#diagnostic-desk[hidden],#diagnostic-brief[hidden]{display:none!important}
+.diagnostic-layout{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:16px;align-items:start}
+.diagnostic-card{display:flex;flex-direction:column;gap:12px;min-width:0;padding:clamp(16px,2vw,24px)}
+.diagnostic-card h3,.diagnostic-card p{margin:0}
+.diagnostic-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.diagnostic-form label{display:flex;flex-direction:column;gap:5px;font-size:.82rem;font-weight:700}
+.diagnostic-form .diag-wide{grid-column:1/-1}
+.diagnostic-form input,.diagnostic-form select,.diagnostic-form textarea{
+ width:100%;box-sizing:border-box;border:1px solid rgba(142,152,157,.9);border-radius:10px;
+ padding:10px 12px;background:rgba(255,255,255,.82);color:var(--ink);font:inherit
+}
+.diagnostic-form textarea{resize:vertical;min-height:76px}
+.diagnostic-form input:focus,.diagnostic-form select:focus,.diagnostic-form textarea:focus{outline:2px solid var(--red);outline-offset:1px}
+.diag-queue-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.diag-queue-head h3{margin:0}
+.diag-queue{display:grid;gap:10px;max-height:62vh;overflow:auto;margin:0;padding:0;list-style:none}
+.diag-case{width:100%;display:flex;flex-direction:column;gap:7px;padding:12px;border:1px solid var(--sage);border-radius:12px;background:rgba(255,255,255,.62);color:var(--ink);text-align:left;cursor:pointer}
+.diag-case:hover,.diag-case:focus-visible{border-color:var(--red);outline:2px solid rgba(122,21,30,.18)}
+.diag-case-top,.diag-case-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.diag-case-name{font-weight:800}
+.diag-priority{display:inline-flex;padding:4px 8px;border-radius:999px;background:var(--red);color:#fff;font-size:.72rem;font-weight:800}
+.diag-routine,.diag-reviewed{font-size:.75rem;font-weight:700;opacity:.78}
+.diag-review-state{font-size:.8rem;font-weight:700}
+.diag-brief-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.diag-brief-toolbar h3{margin:0}
+#diagnostic-summary-card .print-meta{margin-top:10px}
+#diagnostic-summary-card .diag-score-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+#diagnostic-summary-card .diag-score{padding:12px;border:1px solid var(--sage);border-radius:10px}
+#diagnostic-summary-card .diag-score b{display:block;font-size:1.55rem}
+#diagnostic-summary-card .diag-text{white-space:pre-wrap;overflow-wrap:anywhere}
+#diagnostic-summary-card .diag-review-state{margin:10px 0}
+#diagnostic-summary-card .diag-disclaimer{margin-top:14px}
+@media(max-width:900px){.diagnostic-layout{grid-template-columns:1fr}.diag-queue{max-height:48vh}}
+@media(max-width:520px){.diagnostic-form{grid-template-columns:1fr}.diagnostic-form .diag-wide{grid-column:auto}.diag-case-top,.diag-case-bottom{align-items:flex-start;flex-direction:column}}
 body[data-view=meds] .note,body[data-view=emerg] .note{display:none!important}
 @media(max-width:900px){.mgrid,.egrid{grid-template-columns:1fr}#meds.show,#emerg.show{overflow:visible;height:auto}}
 
@@ -1268,6 +1359,25 @@ html{overflow-x:clip}
    </div>
   </div>
  </div>
+  <details class="refill-tools">
+   <summary>Pharmacy Refill Companion • ফার্মেসি রিফিল সহায়ক</summary>
+   <form class="refill-form" id="refill-form">
+    <label for="refill-name">Medicine name • ওষুধের নাম</label>
+    <input id="refill-name" name="medicineName" type="text" maxlength="120" required autocomplete="off">
+    <label for="refill-days">Refill reminder • রিফিল রিমাইন্ডার</label>
+    <select id="refill-days" name="intervalDays">
+     <option value="15">Every 15 days • প্রতি ১৫ দিনে</option>
+     <option value="30">Every 30 days • প্রতি ৩০ দিনে</option>
+    </select>
+    <div class="mbtns">
+     <button class="btn" type="submit">Save reminder • রিমাইন্ডার সেভ</button>
+     <button class="btn alt" id="refill-notifications" type="button">Enable browser alerts • ব্রাউজার অ্যালার্ট চালু</button>
+    </div>
+   </form>
+   <p class="business-status" id="refill-status" role="status" aria-live="polite"></p>
+   <ul class="refill-list" id="refill-list" aria-live="polite"></ul>
+   <p class="business-disclaimer">Reminders are not prescriptions or a diagnosis. Confirm medicines with a doctor or pharmacist; never change or stop one based on this reminder. KAVIRO is a screening aid, not a diagnosis. • রিমাইন্ডার প্রেসক্রিপশন বা রোগ নির্ণয় নয়। ওষুধ ডাক্তার বা ফার্মাসিস্টের সাথে নিশ্চিত করুন; রিমাইন্ডারের কারণে ওষুধ বদলাবেন বা বন্ধ করবেন না। কাভিরো শুধু প্রাথমিক স্ক্রিনিং সহায়ক, রোগ নির্ণয় নয়।</p>
+  </details>
 <p class="mdoc">Please confirm every medicine with a doctor or pharmacist before changing or stopping it. • যেকোনো ওষুধ বদলানো বা বন্ধ করার আগে ডাক্তার বা ফার্মাসিস্টের সাথে নিশ্চিত হোন।</p>
 </section>
 <section class="view" id="emerg" data-step="1">
@@ -1313,6 +1423,7 @@ html{overflow-x:clip}
   <p><b>কারণ:</b> সম্ভাব্য হৃদরোগের লক্ষণ জানানো হয়েছে। অনুগ্রহ করে ১২-লিড ইসিজি ও ট্রপোনিন-আই পরীক্ষা করুন।</p>
   <p><b>Destination • গন্তব্য:</b> <span id="rsHosp">—</span></p>
   <p class="rtime">—</p>
+  <p><b>A screening aid, not a diagnosis. • এটি প্রাথমিক স্ক্রিনিং সহায়ক, রোগ নির্ণয় নয়।</b></p>
  </div>
 </section>
 <section class="view" id="about">
@@ -1385,6 +1496,146 @@ html{overflow-x:clip}
   </div>
  </div>
 </section>
+<section class="view" id="business">
+ <div class="business-head">
+  <h2>Clinic &amp; Health Camp Tools • ক্লিনিক ও স্বাস্থ্য ক্যাম্প টুলস</h2>
+  <p>Print a visit summary or save de-identified camp totals. • ভিজিট সারাংশ প্রিন্ট করুন বা পরিচয়বিহীন ক্যাম্পের মোট সংখ্যা সংরক্ষণ করুন।</p>
+ </div>
+ <div class="business-grid">
+  <article class="card business-card">
+   <h3>Clinic Kiosk Mode • ক্লিনিক কিয়স্ক মোড</h3>
+   <p>Complete Quick Check first; these details are printed only and are not uploaded. • আগে Quick Check শেষ করুন; এই তথ্য শুধু প্রিন্ট হবে, অনলাইনে সংরক্ষণ হবে না।</p>
+   <label for="kiosk-clinic-name">Clinic Name • ক্লিনিকের নাম</label>
+   <input id="kiosk-clinic-name" type="text" maxlength="80" autocomplete="organization">
+   <label for="kiosk-patient-id">Patient ID • রোগীর আইডি</label>
+   <input id="kiosk-patient-id" type="text" maxlength="64" autocomplete="off">
+   <button class="btn" id="kiosk-print-button" type="button" disabled>Print 1-page Pre-Visit Summary • ১ পাতার প্রি-ভিজিট সারাংশ প্রিন্ট</button>
+   <p class="business-status" id="kiosk-status" role="status" aria-live="polite">Complete Quick Check to prepare a summary. • সারাংশের জন্য Quick Check সম্পন্ন করুন।</p>
+   <p class="business-disclaimer">Patient ID stays in this browser session and on the printed page only. Screening aid, not a diagnosis. • রোগীর আইডি শুধু এই ব্রাউজার সেশন ও প্রিন্ট পাতায় থাকবে। এটি স্ক্রিনিং সহায়ক, রোগ নির্ণয় নয়।</p>
+  </article>
+  <article class="card business-card">
+   <h3>Corporate/Campus Health Camp Mode • কর্পোরেট/ক্যাম্পাস স্বাস্থ্য ক্যাম্প মোড</h3>
+   <p>Only aggregate zone counts are saved; no patient name or ID is sent to Firestore. Sign in to manage a camp. • শুধু জোনভিত্তিক মোট সংখ্যা সংরক্ষিত হয়; রোগীর নাম বা আইডি Firestore-এ যায় না। ক্যাম্প ব্যবস্থাপনায় লগইন করুন।</p>
+   <label for="camp-code">Camp Code • ক্যাম্প কোড</label>
+   <input id="camp-code" type="text" maxlength="32" autocomplete="off" autocapitalize="characters">
+   <div class="mbtns">
+    <button class="btn alt" id="camp-load" type="button">Load counts • সংখ্যা দেখুন</button>
+    <button class="btn" id="camp-record" type="button" disabled>Record this screening • এই স্ক্রিনিং যোগ করুন</button>
+   </div>
+   <p class="business-status" id="camp-current-zone" aria-live="polite">Complete Quick Check to select a zone. • জোন বাছতে Quick Check সম্পন্ন করুন।</p>
+   <div class="camp-counts" aria-label="Camp zone counts • ক্যাম্প জোনের সংখ্যা">
+    <div><span>Good • নিরাপদ</span><b id="camp-count-good">—</b></div>
+    <div><span>Watch • সতর্ক</span><b id="camp-count-watch">—</b></div>
+    <div><span>Risk • ঝুঁকি</span><b id="camp-count-risk">—</b></div>
+   </div>
+   <p class="business-status" id="camp-status" role="status" aria-live="polite"></p>
+   <p class="business-disclaimer">Counts are aggregate screening totals, not diagnoses or patient records. • সংখ্যাগুলো সামগ্রিক স্ক্রিনিং হিসাব; রোগ নির্ণয় বা রোগীর রেকর্ড নয়।</p>
+  </article>
+ </div>
+</section>
+<section class="view" id="diagnostics">
+ <div class="diagnostic-head">
+  <h2>Diagnostic &amp; Doctor Portal • ডায়াগনস্টিক ও ডাক্তার পোর্টাল</h2>
+  <p>Authenticated cases are private to the signed-in account. ECG files are analyzed by the existing server and are not stored in Firestore. • লগইন করা অ্যাকাউন্টের কেস শুধু সেই অ্যাকাউন্টেই দেখা যায়। ECG ফাইল বিদ্যমান সার্ভারে বিশ্লেষিত হয়, Firestore-এ রাখা হয় না।</p>
+ </div>
+ <section id="diagnostic-desk" class="diag-pane">
+  <div class="diagnostic-layout">
+   <article class="card diagnostic-card">
+    <h3>Diagnostic Center Dashboard • ডায়াগনস্টিক সেন্টার ড্যাশবোর্ড</h3>
+    <form class="diagnostic-form" id="diagnostic-case-form">
+     <label>Center Name • সেন্টারের নাম
+      <input id="diagnostic-center" name="centerName" type="text" maxlength="120" required autocomplete="organization">
+     </label>
+     <label>Token # • টোকেন নম্বর
+      <input id="diagnostic-token" name="tokenNumber" type="text" maxlength="80" required autocomplete="off">
+     </label>
+     <label>Patient Name • রোগীর নাম
+      <input id="diagnostic-patient" name="patientName" type="text" maxlength="120" required autocomplete="off">
+     </label>
+     <label>Patient Age • রোগীর বয়স
+      <input id="diagnostic-age" name="age" type="number" min="0" max="120" step="1" required inputmode="numeric">
+     </label>
+     <label>Patient Sex • রোগীর লিঙ্গ
+      <select id="diagnostic-sex" name="sex" required>
+       <option value="" selected disabled>Select • বাছুন</option>
+       <option value="male">Male • পুরুষ</option>
+       <option value="female">Female • মহিলা</option>
+       <option value="other">Other • অন্যান্য</option>
+      </select>
+     </label>
+     <label class="diag-wide">Silent Symptoms • নীরব লক্ষণ
+      <textarea id="diagnostic-symptoms" name="symptoms" maxlength="1200" rows="3"></textarea>
+     </label>
+     <label class="diag-wide">Current Medications / Labs • চলতি ওষুধ / ল্যাব
+      <textarea id="diagnostic-medications-labs" name="medicationsLabs" maxlength="1600" rows="3"></textarea>
+     </label>
+     <label class="diag-wide">ECG file (CSV, TXT, PDF, JPG, PNG, WEBP) • ECG ফাইল
+      <input id="diagnostic-ecg-file" name="ecgFile" type="file" accept=".csv,.txt,.pdf,.jpg,.jpeg,.png,.webp,text/csv,text/plain,application/pdf,image/jpeg,image/png,image/webp" required>
+     </label>
+     <p class="diag-wide">The ECG is analyzed through KAVIRO_AI.scanECG(file). The original file is not saved with the case. • ECG ফাইলটি KAVIRO_AI.scanECG(file) দিয়ে বিশ্লেষণ হবে; মূল ফাইল কেসের সাথে সংরক্ষিত হবে না।</p>
+     <button class="btn diag-wide" id="diagnostic-submit" type="submit">Analyze ECG &amp; Save Case • ECG বিশ্লেষণ ও কেস সংরক্ষণ</button>
+    </form>
+    <p class="business-status" id="diagnostic-form-status" role="status" aria-live="polite">Sign in to save diagnostic cases. • ডায়াগনস্টিক কেস সংরক্ষণে লগইন করুন।</p>
+    <p class="business-disclaimer">KAVIRO is a screening aid, not a diagnosis. A qualified clinician must review all findings. • কাভিরো একটি প্রাথমিক স্ক্রিনিং সহায়ক, রোগ নির্ণয় নয়। যোগ্য চিকিৎসক সব ফল যাচাই করবেন।</p>
+   </article>
+   <section class="card diagnostic-card" aria-labelledby="diagnostic-queue-title">
+    <div class="diag-queue-head">
+     <h3 id="diagnostic-queue-title">Live Triage Queue • লাইভ ট্রায়াজ কিউ</h3>
+     <span id="diagnostic-queue-count">0</span>
+    </div>
+    <p id="diagnostic-queue-status" class="business-status" role="status" aria-live="polite">Sign in to load cases. • কেস দেখতে লগইন করুন।</p>
+    <ul class="diag-queue" id="diagnostic-queue" aria-live="polite"></ul>
+    <p class="business-disclaimer">Priority Review is a screening flag, not a diagnosis or substitute for clinical judgment. • অগ্রাধিকার পর্যালোচনা একটি স্ক্রিনিং সংকেত, রোগ নির্ণয় বা চিকিৎসকের সিদ্ধান্তের বিকল্প নয়।</p>
+   </section>
+  </div>
+ </section>
+ <section id="diagnostic-brief" class="diag-pane" hidden>
+  <div class="diag-brief-toolbar">
+   <button class="btn alt" id="diagnostic-back" type="button">← Back to Desk View • ডেস্ক ভিউতে ফিরুন</button>
+   <h3>Pre-Consultation 30-Second Brief • পরামর্শ-পূর্ব ৩০-সেকেন্ডের সারাংশ</h3>
+  </div>
+  <p id="diagnostic-review-status" class="business-status" role="status" aria-live="polite"></p>
+  <article class="card print-sheet" id="diagnostic-summary-card">
+   <header><b>KAVIRO • কেভিরো</b><h1>Pre-Consultation 30-Second Brief • পরামর্শ-পূর্ব ৩০-সেকেন্ডের সারাংশ</h1></header>
+   <div class="print-meta">
+    <div class="print-field"><b>Patient Name • রোগীর নাম:</b> <span id="brief-patient-name"></span></div>
+    <div class="print-field"><b>Age / Sex • বয়স / লিঙ্গ:</b> <span id="brief-patient-info"></span></div>
+    <div class="print-field"><b>Token # • টোকেন নম্বর:</b> <span id="brief-token"></span></div>
+    <div class="print-field"><b>Center • সেন্টার:</b> <span id="brief-center"></span></div>
+    <div class="print-field"><b>Case date • কেসের তারিখ:</b> <span id="brief-created-at"></span></div>
+   </div>
+   <div class="diag-score-grid">
+    <div class="diag-score"><span>Past Silent Scar • পুরনো নীরব ক্ষতের ঝুঁকি</span><b id="brief-scar-score"></b></div>
+    <div class="diag-score"><span>Future Rhythm Risk • ভবিষ্যৎ ছন্দের ঝুঁকি</span><b id="brief-rhythm-score"></b></div>
+   </div>
+   <p class="diag-review-state" id="brief-review-value"></p>
+   <h2>Reported Silent Symptoms • জানানো নীরব লক্ষণ</h2>
+   <p class="diag-text" id="brief-symptoms"></p>
+   <h2>Current Medications / Labs • চলতি ওষুধ / ল্যাব</h2>
+   <p class="diag-text" id="brief-medications-labs"></p>
+   <p class="print-disclaimer diag-disclaimer">KAVIRO is a screening aid, not a diagnosis. A qualified clinician must assess and confirm all findings. In an emergency, seek urgent medical care. • কাভিরো একটি প্রাথমিক স্ক্রিনিং সহায়ক, রোগ নির্ণয় নয়। যোগ্য চিকিৎসক সব ফল যাচাই করবেন। জরুরি অবস্থায় দ্রুত চিকিৎসা নিন।</p>
+  </article>
+  <button class="btn" id="diagnostic-print-button" type="button">Print 1-page Brief • ১ পাতার সারাংশ প্রিন্ট</button>
+ </section>
+</section>
+<div id="kiosk-print" hidden>
+ <article class="print-sheet">
+  <header><b>KAVIRO • কেভিরো</b><h1>Pre-Visit Doctor Summary Slip • ডাক্তার দেখানোর পূর্বের সারাংশ</h1></header>
+  <div class="print-meta">
+   <div class="print-field"><b>Clinic • ক্লিনিক:</b> <span id="print-clinic"></span></div>
+   <div class="print-field"><b>Patient ID • রোগীর আইডি:</b> <span id="print-patient-id"></span></div>
+   <div class="print-field"><b>Date &amp; time • তারিখ ও সময়:</b> <span id="print-date"></span></div>
+   <div class="print-field"><b>Age / Gender • বয়স / লিঙ্গ:</b> <span id="print-demographics"></span></div>
+  </div>
+  <h2>Quick Check result • দ্রুত যাচাইয়ের ফল</h2>
+  <p><b>Risk score • ঝুঁকির স্কোর:</b> <span id="print-score"></span></p>
+  <p><b>Zone • জোন:</b> <span id="print-zone"></span></p>
+  <h2>Risk factors • ঝুঁকির কারণ</h2><ul id="print-factors"></ul>
+  <h2>Reported symptoms • জানানো লক্ষণ</h2><ul id="print-symptoms"></ul>
+  <h2>Suggested next step • পরবর্তী করণীয়</h2><p id="print-next-step"></p>
+  <p class="print-disclaimer">KAVIRO is a screening aid, not a diagnosis. A clinician must assess and confirm all findings. In an emergency, seek urgent medical care. • কাভিরো শুধু প্রাথমিক স্ক্রিনিং সহায়ক, রোগ নির্ণয় নয়। চিকিৎসক সব ফল যাচাই করবেন। জরুরি অবস্থায় দ্রুত চিকিৎসা নিন।</p>
+ </article>
+</div>
 <div class="modal" id="sum" hidden><div class="mc"><h3>Screening Summary • স্ক্রিনিং সারাংশ</h3><pre id="sumt"></pre><div class="ma"><button class="btn" id="cpy" type="button">Copy • কপি</button><button class="btn alt" id="cls" type="button">Close • বন্ধ</button></div></div></div>
 <p class="note">A screening aid, not a diagnosis. • এটি রোগ নির্ণয় নয়। জরুরি অবস্থায় সরাসরি হাসপাতালে যান।</p>
 </main>
@@ -1401,6 +1652,15 @@ function gather(els,mode){const cx=innerWidth/2,cy=innerHeight/2;els.forEach((el
  el.classList.remove('enter','enter-back');void el.offsetWidth;el.classList.add(mode);
  el.addEventListener('animationend',()=>el.classList.remove(mode),{once:true})})}
 const homeEls=()=>$$('#home .hero,#home .status,#home .col .card');
+function createSidebarIcon(paths){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('fill','none');
+ svg.setAttribute('stroke','currentColor');svg.setAttribute('stroke-width','1.7');
+ svg.setAttribute('stroke-linecap','round');svg.setAttribute('stroke-linejoin','round');
+ svg.setAttribute('aria-hidden','true');
+ paths.forEach(d=>{const path=document.createElementNS('http://www.w3.org/2000/svg','path');path.setAttribute('d',d);svg.appendChild(path)});
+ return svg
+}
 /* Quick Check keeps its original arrival: side turn + card fan-out */
 function goCheck(){busy=true;const v='check',o=$('#'+cur),n=$('#'+v),[od,nd]=dirs(cur,v);o.classList.add('classic',od);
  setTimeout(()=>{o.classList.remove('show','classic',od);document.body.dataset.view=v;
@@ -1410,10 +1670,24 @@ function goCheck(){busy=true;const v='check',o=$('#'+cur),n=$('#'+v),[od,nd]=dir
  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
 function go(v){if(v===cur||busy)return;if(v==='check'){goCheck();return}busy=true;const o=$('#'+cur),n=$('#'+v);o.classList.add('glide-out');
  setTimeout(()=>{o.classList.remove('show','glide-out');document.body.dataset.view=v;document.body.classList.add('gliding');
-  n.classList.add('show');if(v==='clinic')draw();
+ n.classList.add('show');if(v==='clinic')draw();if(v==='diagnostics')showDiagnosticPane('desk');
   n.classList.add('glide-in');void n.offsetWidth;n.classList.remove('glide-in');cur=v;busy=false;
   clearTimeout(go.t);go.t=setTimeout(()=>document.body.classList.remove('gliding'),600)},180);
  $$('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v))}
+const businessNavButton=document.createElement('button');
+businessNavButton.type='button';businessNavButton.dataset.v='business';
+businessNavButton.setAttribute('aria-label','Clinic & Camp Tools • ক্লিনিক ও ক্যাম্প টুলস');
+businessNavButton.title='Clinic & Camp Tools • ক্লিনিক ও ক্যাম্প টুলস';
+const businessNavEnglish=document.createElement('span');businessNavEnglish.className='l1';businessNavEnglish.textContent='Tools';
+const businessNavBangla=document.createElement('span');businessNavBangla.className='l2';businessNavBangla.textContent='টুলস';
+businessNavButton.append(createSidebarIcon(['M3 8h18v13H3z','M8 8V5h8v3','M3 13h18','M10 13v2h4v-2']),businessNavEnglish,businessNavBangla);$('#nav').append(businessNavButton);
+const diagnosticNavButton=document.createElement('button');
+diagnosticNavButton.type='button';diagnosticNavButton.dataset.v='diagnostics';
+diagnosticNavButton.setAttribute('aria-label','Diagnostic & Doctor Portal • ডায়াগনস্টিক ও ডাক্তার পোর্টাল');
+diagnosticNavButton.title='Diagnostic & Doctor Portal • ডায়াগনস্টিক ও ডাক্তার পোর্টাল';
+const diagnosticNavEnglish=document.createElement('span');diagnosticNavEnglish.className='l1';diagnosticNavEnglish.textContent='Diag Portal';
+const diagnosticNavBangla=document.createElement('span');diagnosticNavBangla.className='l2';diagnosticNavBangla.textContent='পোর্টাল';
+diagnosticNavButton.append(createSidebarIcon(['M7 3h8l4 4v14H5V5a2 2 0 0 1 2-2z','M14 3v5h5','M8 13h2l1.5-2.5L14 16l1.5-3H18']),diagnosticNavEnglish,diagnosticNavBangla);$('#nav').append(diagnosticNavButton);
 $$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 // --- card tilt + bg parallax
 document.addEventListener('mousemove',e=>{
@@ -1424,7 +1698,7 @@ document.addEventListener('mousemove',e=>{
 document.addEventListener('mouseleave',()=>$$('.card').forEach(k=>k.style.transform=''));
 // --- family check: 3D queue
 const stage=$('#stage'),cards=$$('#stage .qc'),Q={order:[0,1,2]};
-let spoken='',activeRiskZone='low',reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let spoken='',activeRiskZone='low',LAST_QUICK_SCREENING=null,reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function layout(){Q.order.forEach((ci,q)=>{const c=cards[ci];c.classList.remove('p0','p1','p2');c.classList.add('p'+q)});
 }
 window.setQueueStep=window.goToQueueStep=function(n){const i=n-1;if(!(i>=0&&i<3))return;
@@ -1458,6 +1732,32 @@ function showResult(){const{pct,lv}=calc(),z=ZR[lv],p=Math.min(z[1],Math.max(z[0
  setTimeout(()=>{if(id!==cnt)return;$('#'+z[4]).classList.add('lit');$('.zl[data-z="'+lv+'"]').classList.add('on')},reduced?0:850);
  (function tick(n){if(id!==cnt)return;const k=Math.min(1,(n-t0)/1400);$('#pct').textContent=Math.round(pct*(1-Math.pow(1-k,3)))+'%';if(k<1)requestAnimationFrame(tick)})(t0);
  activeRiskZone=lv;$('#lvl').textContent=TXT[lv][0];$('#adv').textContent=TXT[lv][1];$('#ract').classList.toggle('urgent',lv==='high');spoken=`আপনার ঝুঁকির স্কোর ${bnum(pct)} শতাংশ। ${TXT[lv][0].split(' • ').pop()}। ${TXT[lv][1].split(' • ').pop()}`;
+ const zoneLabels={low:'Good Zone • নিরাপদ',mid:'Watch Out • সতর্কতা',high:'Risk Zone • ঝুঁকিপূর্ণ'};
+ const riskFactors=[['bp','High BP • উচ্চ রক্তচাপ'],['dm','Diabetes • ডায়াবেটিস'],['sm','Smoker • ধূমপায়ী']].filter(([id])=>$('#'+id).checked).map(([,label])=>label);
+ const symptomLabels=[
+  'Mild chest burning / gastric-like feeling • বুকে হালকা জ্বালাপোড়া / গ্যাস্ট্রিক মনে হওয়া',
+  'Cold sweat or sudden tiredness • হঠাৎ ঠান্ডা ঘাম বা অস্বাভাবিক ক্লান্তি',
+  'Shortness of breath on light work • অল্প কাজেই হাঁপিয়ে ওঠা',
+  'Recovering from fever or dengue • সম্প্রতি জ্বর বা ডেঙ্গু থেকে সেরে ওঠা',
+  'Gastric burn continued after antacid • গ্যাস্ট্রিকের ওষুধেও না কমা',
+  'Took painkillers (Naproxen / Ketorolac) • ব্যথার ওষুধ খাওয়া'
+ ];
+ const symptoms=$$('.sy').map((input,index)=>input.checked?symptomLabels[index]:null).filter(Boolean);
+ LAST_QUICK_SCREENING={
+  age:$('#age').value,
+  gender:$('#gender').selectedOptions[0].textContent.trim(),
+  score:pct,
+  zone:lv,
+  zoneLabel:zoneLabels[lv],
+  riskFactors:riskFactors.length?riskFactors:['None reported • কোনোটি জানানো হয়নি'],
+  symptoms:symptoms.length?symptoms:['None reported • কোনো লক্ষণ জানানো হয়নি'],
+  nextStep:TXT[lv][0]+' • '+TXT[lv][1],
+  completedAt:new Date()
+ };
+ $('#kiosk-print-button').disabled=false;
+ $('#kiosk-status').textContent='Latest Quick Check is ready to print. Patient ID is not saved online. • সর্বশেষ Quick Check প্রিন্টের জন্য প্রস্তুত। রোগীর আইডি অনলাইনে সংরক্ষিত হয় না।';
+ $('#camp-record').disabled=false;
+ $('#camp-current-zone').textContent='Current Quick Check zone • বর্তমান Quick Check জোন: '+zoneLabels[lv];
  if(reduced&&window.heartFrame)heartFrame(1)}
 const spkEl=$('#spk'),spkText=$('#spkText');let spkT=0,speechRun=0,localAudio=null,localAudioUrl='';
 function spkShow(on,ms,message,error=false){
@@ -1675,6 +1975,362 @@ $('#pick').onclick = () => $('#file').click();
 $('#exp').onclick = () => { if (!STB) return; $('#sumt').textContent = `KAVIRO — Doctor Summary • ডাক্তারের জন্য সারাংশ\n\nSource • উৎস: ${tagB}\nPast Scar (1D-CNN • PTB): ${STB.sP}% — ${STB.pt}\nFuture Rhythm (1D-CNN • MIT-BIH): ${STB.sF}% — ${STB.ft}\n\nA screening aid, not a diagnosis. • এটি রোগ নির্ণয় নয়।`; $('#cpy').textContent = 'Copy • কপি'; $('#sum').hidden = false };
 $('#cls').onclick = () => $('#sum').hidden = true; $('#sum').onclick = e => { if (e.target.id === 'sum') $('#sum').hidden = true }; addEventListener('keydown', e => { if (e.key === 'Escape') $('#sum').hidden = true });
 $('#cpy').onclick = async () => { const p = $('#sumt'); try { await navigator.clipboard.writeText(p.textContent); $('#cpy').textContent = 'Copied ✓ • কপি হয়েছে' } catch (_) { getSelection().selectAllChildren(p); $('#cpy').textContent = 'Press Ctrl+C • Ctrl+C চাপুন' } };
+function writePrintList(id,items){
+ const list=$('#'+id);list.replaceChildren();
+ items.forEach(text=>{const item=document.createElement('li');item.textContent=text;list.appendChild(item)})
+}
+$('#kiosk-print-button').onclick=()=>{
+ const clinic=$('#kiosk-clinic-name').value.trim(),patientId=$('#kiosk-patient-id').value.trim();
+ if(!LAST_QUICK_SCREENING){$('#kiosk-status').textContent='Complete Quick Check before printing. • প্রিন্টের আগে Quick Check সম্পন্ন করুন।';return}
+ if(!clinic||!patientId){$('#kiosk-status').textContent='Enter both Clinic Name and Patient ID. • ক্লিনিকের নাম ও রোগীর আইডি—দুটিই লিখুন।';return}
+ $('#print-clinic').textContent=clinic;
+ $('#print-patient-id').textContent=patientId;
+ $('#print-date').textContent=LAST_QUICK_SCREENING.completedAt.toLocaleString();
+ $('#print-demographics').textContent=LAST_QUICK_SCREENING.age+' / '+LAST_QUICK_SCREENING.gender;
+ $('#print-score').textContent=LAST_QUICK_SCREENING.score+'%';
+ $('#print-zone').textContent=LAST_QUICK_SCREENING.zoneLabel;
+ $('#print-next-step').textContent=LAST_QUICK_SCREENING.nextStep;
+ writePrintList('print-factors',LAST_QUICK_SCREENING.riskFactors);
+ writePrintList('print-symptoms',LAST_QUICK_SCREENING.symptoms);
+ $('#kiosk-print').hidden=false;
+ printKaviroDocument('print-kiosk')
+};
+const campCodeInput=$('#camp-code');
+campCodeInput.addEventListener('input',()=>{
+ campCodeInput.value=campCodeInput.value.toUpperCase().replace(/[^A-Z0-9_-]/g,'').slice(0,32)
+});
+function currentCampCode(){return campCodeInput.value.trim().toUpperCase()}
+function renderCampCounts(counts){
+ $('#camp-count-good').textContent=String(counts.good||0);
+ $('#camp-count-watch').textContent=String(counts.watch||0);
+ $('#camp-count-risk').textContent=String(counts.risk||0)
+}
+async function loadCampCounts(){
+ const campCode=currentCampCode();
+ if(!campCode){$('#camp-status').textContent='Enter a Camp Code first. • আগে ক্যাম্প কোড লিখুন।';return}
+ $('#camp-status').textContent='Loading aggregate counts… • মোট সংখ্যা লোড হচ্ছে…';
+ try{
+  const counts=await window.KAVIRO_AI.getCampZoneCounts(campCode);
+  renderCampCounts(counts);
+  $('#camp-status').textContent='Aggregate counts loaded. No patient identifiers are stored. • মোট সংখ্যা লোড হয়েছে। রোগীর পরিচয় সংরক্ষিত হয় না।'
+ }catch(error){
+  $('#camp-status').textContent=(error.message||'Could not load camp counts.')+' • ক্যাম্পের সংখ্যা লোড করা যায়নি।'
+ }
+}
+$('#camp-load').onclick=()=>{void loadCampCounts()};
+$('#camp-record').onclick=async()=>{
+ if(!LAST_QUICK_SCREENING){$('#camp-status').textContent='Complete Quick Check before recording a zone. • জোন যোগের আগে Quick Check সম্পন্ন করুন।';return}
+ const campCode=currentCampCode();
+ if(!campCode){$('#camp-status').textContent='Enter a Camp Code first. • আগে ক্যাম্প কোড লিখুন।';return}
+ const campZone={low:'good',mid:'watch',high:'risk'}[LAST_QUICK_SCREENING.zone];
+ if(!campZone){$('#camp-status').textContent='Quick Check zone is invalid. • Quick Check-এর জোনটি সঠিক নয়।';return}
+ const button=$('#camp-record');button.disabled=true;
+ try{
+  await window.KAVIRO_AI.recordCampScreening(campCode,campZone);
+  await loadCampCounts()
+ }catch(error){
+  $('#camp-status').textContent=(error.message||'Could not save camp count.')+' • ক্যাম্পের সংখ্যা সেভ করা যায়নি।'
+ }finally{button.disabled=!LAST_QUICK_SCREENING}
+};
+function refillStatus(message){$('#refill-status').textContent=message}
+let refillCheckTimer=null;
+function scheduleRefillReminderCheck(records){
+ clearTimeout(refillCheckTimer);
+ if(!records.length)return;
+ const nextDue=records.map(record=>Date.parse(record.nextRefillAt)).filter(time=>time>Date.now());
+ const delay=nextDue.length
+  ?Math.min(Math.min(...nextDue)-Date.now(),2147480000)
+  :24*60*60*1000;
+ refillCheckTimer=setTimeout(()=>{void refreshRefills()},Math.max(1000,delay))
+}
+function reminderStorageKey(record){return 'kaviro-refill-notified-'+record.id+'-'+record.nextRefillAt}
+function notifyDueRefills(records){
+ if(!('Notification' in window)||Notification.permission!=='granted')return;
+ const due=records.filter(record=>Date.parse(record.nextRefillAt)<=Date.now());
+ const fresh=due.filter(record=>{
+  try{return localStorage.getItem(reminderStorageKey(record))!=='1'}
+  catch(error){console.warn('Refill notification state is unavailable:',error);return true}
+ });
+ if(!fresh.length)return;
+ try{
+  new Notification('Refill reminder • রিফিল রিমাইন্ডার',{
+   body:`${fresh.length} saved medicine reminder(s) are due. • ${fresh.length}টি ওষুধের রিমাইন্ডারের সময় হয়েছে।`
+  });
+  fresh.forEach(record=>{try{localStorage.setItem(reminderStorageKey(record),'1')}catch(error){console.warn('Could not save refill notification state:',error)}})
+ }catch(error){console.warn('Browser refill notification could not be shown:',error)}
+}
+function renderRefills(records){
+ const list=$('#refill-list');list.replaceChildren();
+ if(!records.length){const empty=document.createElement('li');empty.textContent='No saved refill reminders. • কোনো রিফিল রিমাইন্ডার সেভ নেই।';list.appendChild(empty);scheduleRefillReminderCheck(records);return}
+ records.sort((a,b)=>Date.parse(a.nextRefillAt)-Date.parse(b.nextRefillAt));
+ records.forEach(record=>{
+  const dueAt=new Date(record.nextRefillAt),isDue=dueAt.getTime()<=Date.now();
+  const item=document.createElement('li');item.className='refill-item'+(isDue?' due':'');
+  const details=document.createElement('div'),name=document.createElement('strong'),schedule=document.createElement('span'),due=document.createElement('span');
+  name.textContent=record.medicineName;
+  schedule.textContent=`Every ${record.intervalDays} days • প্রতি ${record.intervalDays} দিনে`;
+  due.textContent=(isDue?'Refill due • রিফিলের সময় হয়েছে':'Next reminder • পরবর্তী রিমাইন্ডার')+': '+dueAt.toLocaleDateString();
+  details.append(name,schedule,due);
+  const actions=document.createElement('div');actions.className='mbtns';
+  const done=document.createElement('button');done.type='button';done.className='btn';done.textContent='Refilled • রিফিল হয়েছে';
+  done.addEventListener('click',async()=>{
+   done.disabled=true;
+   try{await window.KAVIRO_AI.markMedicationRefilled(record.id);await refreshRefills()}
+   catch(error){refillStatus((error.message||'Could not update reminder.')+' • রিমাইন্ডার আপডেট করা যায়নি।');done.disabled=false}
+  });
+  const remove=document.createElement('button');remove.type='button';remove.className='btn alt';remove.textContent='Delete • মুছুন';
+  remove.addEventListener('click',async()=>{
+   remove.disabled=true;
+   try{await window.KAVIRO_AI.deleteMedicationRefill(record.id);await refreshRefills()}
+   catch(error){refillStatus((error.message||'Could not delete reminder.')+' • রিমাইন্ডার মুছতে সমস্যা হয়েছে।');remove.disabled=false}
+  });
+  actions.append(done,remove);item.append(details,actions);list.appendChild(item)
+ });
+ notifyDueRefills(records);scheduleRefillReminderCheck(records)
+}
+async function refreshRefills(){
+ const list=$('#refill-list');
+ if(!window.KAVIRO_FIREBASE?.auth?.currentUser){
+  clearTimeout(refillCheckTimer);
+  list.replaceChildren();refillStatus('Sign in to sync refill reminders across devices. • বিভিন্ন ডিভাইসে রিমাইন্ডার সিঙ্ক করতে লগইন করুন।');return
+ }
+ refillStatus('Loading saved reminders… • সেভ করা রিমাইন্ডার লোড হচ্ছে…');
+ try{renderRefills(await window.KAVIRO_AI.listMedicationRefills());refillStatus('Reminders are private to your signed-in account. • রিমাইন্ডার শুধু আপনার লগইন করা অ্যাকাউন্টে সংরক্ষিত।')}
+ catch(error){refillStatus((error.message||'Could not load reminders.')+' • রিমাইন্ডার লোড করা যায়নি।')}
+}
+$('#refill-form').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const submit=event.currentTarget.querySelector('button[type="submit"]');submit.disabled=true;
+ try{
+  await window.KAVIRO_AI.saveMedicationRefill({
+   medicineName:$('#refill-name').value,
+   intervalDays:Number($('#refill-days').value)
+  });
+  $('#refill-name').value='';
+  refillStatus('Refill reminder saved. Browser checks it when KAVIRO is open. • রিফিল রিমাইন্ডার সেভ হয়েছে। KAVIRO খোলা থাকলে ব্রাউজার সময় হলে জানাবে।');
+  await refreshRefills()
+ }catch(error){refillStatus((error.message||'Could not save reminder.')+' • রিমাইন্ডার সেভ করা যায়নি।')}
+ finally{submit.disabled=false}
+});
+$('#refill-notifications').onclick=async()=>{
+ if(!('Notification' in window)){refillStatus('This browser does not support notifications; reminders remain visible in KAVIRO. • এই ব্রাউজারে নোটিফিকেশন নেই; KAVIRO-তে রিমাইন্ডার দেখা যাবে।');return}
+ try{
+  const permission=Notification.permission==='default'?await Notification.requestPermission():Notification.permission;
+  if(permission!=='granted'){refillStatus('Browser notification permission was not granted. • ব্রাউজার নোটিফিকেশনের অনুমতি পাওয়া যায়নি।');return}
+  refillStatus('Browser reminders enabled while KAVIRO is open. • KAVIRO খোলা থাকলে ব্রাউজার রিমাইন্ডার চালু থাকবে।');
+  await refreshRefills()
+ }catch(error){refillStatus((error.message||'Could not enable notifications.')+' • নোটিফিকেশন চালু করা যায়নি।')}
+};
+new MutationObserver(()=>{
+ if(document.body.dataset.view==='meds')void refreshRefills()
+}).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+window.addEventListener('kaviro:firebase-auth',()=>{void refreshRefills()});
+let diagnosticQueueUnsubscribe=null,diagnosticQueueUid=null,selectedDiagnosticCase=null,diagnosticAuthUid=null;
+function showDiagnosticPane(pane){
+ $('#diagnostic-desk').hidden=pane!=='desk';
+ $('#diagnostic-brief').hidden=pane!=='brief'
+}
+function clearDiagnosticBrief(){
+ selectedDiagnosticCase=null;
+ ['brief-patient-name','brief-patient-info','brief-token','brief-center','brief-created-at',
+  'brief-scar-score','brief-rhythm-score','brief-review-value','brief-symptoms',
+  'brief-medications-labs','diagnostic-review-status'].forEach(id=>$('#'+id).textContent='')
+}
+function clearDiagnosticQueue(message){
+ $('#diagnostic-queue').replaceChildren();
+ $('#diagnostic-queue-count').textContent='0';
+ $('#diagnostic-queue-status').textContent=message
+}
+function renderDiagnosticQueue(cases){
+ const queue=$('#diagnostic-queue');queue.replaceChildren();
+ $('#diagnostic-queue-count').textContent=String(cases.length);
+ if(!cases.length){
+  const empty=document.createElement('li');
+  empty.textContent='No diagnostic cases yet. • এখনো কোনো ডায়াগনস্টিক কেস নেই।';
+  queue.appendChild(empty)
+ }else{
+  cases.forEach(caseRecord=>{
+   const item=document.createElement('li');
+   const open=document.createElement('button');open.type='button';open.className='diag-case';
+   const top=document.createElement('span');top.className='diag-case-top';
+   const name=document.createElement('span');name.className='diag-case-name';name.textContent=caseRecord.patientName;
+   top.appendChild(name);
+   if(caseRecord.pastScarPercent>=50||caseRecord.futureRhythmPercent>=50){
+    const priority=document.createElement('span');priority.className='diag-priority';
+    priority.textContent='Priority Review • অগ্রাধিকার পর্যালোচনা';top.appendChild(priority)
+   }else{
+    const routine=document.createElement('span');routine.className='diag-routine';
+    routine.textContent='Routine Review • সাধারণ পর্যালোচনা';top.appendChild(routine)
+   }
+   const details=document.createElement('span');details.textContent=
+    `Token #${caseRecord.tokenNumber} • ${caseRecord.centerName} • ${caseRecord.age} • ${caseRecord.sex}`;
+   const bottom=document.createElement('span');bottom.className='diag-case-bottom';
+   const scores=document.createElement('span');scores.textContent=
+    `Past Scar ${Number(caseRecord.pastScarPercent).toFixed(1)}% • Rhythm ${Number(caseRecord.futureRhythmPercent).toFixed(1)}%`;
+   const state=document.createElement('span');state.className='diag-reviewed';
+   state.textContent=caseRecord.reviewed?'Reviewed • পর্যালোচিত':'New • নতুন';
+   bottom.append(scores,state);open.append(top,details,bottom);
+   open.addEventListener('click',()=>{void openDiagnosticBrief(caseRecord)});
+   item.appendChild(open);queue.appendChild(item)
+  })
+ }
+ $('#diagnostic-queue-status').textContent=
+  `${cases.length} case(s) • newest first • live updates • ${cases.length}টি কেস • নতুনটি আগে • লাইভ আপডেট`
+}
+function stopDiagnosticQueueWatch(){
+ if(diagnosticQueueUnsubscribe)diagnosticQueueUnsubscribe();
+ diagnosticQueueUnsubscribe=null;diagnosticQueueUid=null
+}
+function startDiagnosticQueueWatch(){
+ if(document.body.dataset.view!=='diagnostics')return;
+ const firebase=window.KAVIRO_FIREBASE;
+ if(!firebase){
+  stopDiagnosticQueueWatch();
+  clearDiagnosticQueue('Firebase is not ready. Check the connection and retry. • Firebase প্রস্তুত নয়। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।');
+  return
+ }
+ const user=firebase.auth?.currentUser;
+ if(!user){
+  stopDiagnosticQueueWatch();
+  clearDiagnosticQueue('Sign in to load cases. • কেস দেখতে লগইন করুন।');
+  return
+ }
+ if(diagnosticQueueUid===user.uid&&diagnosticQueueUnsubscribe)return;
+ stopDiagnosticQueueWatch();
+ $('#diagnostic-queue-status').textContent='Loading live queue… • লাইভ কিউ লোড হচ্ছে…';
+ try{
+  const unsubscribe=firebase.watchDiagnosticCases(
+   renderDiagnosticQueue,
+   error=>{
+    stopDiagnosticQueueWatch();
+    clearDiagnosticQueue((error?.message||'Could not load diagnostic cases.')+' • ডায়াগনস্টিক কেস লোড করা যায়নি।')
+   }
+  );
+  if(typeof unsubscribe!=='function')throw new Error('Diagnostic queue subscription was not created.');
+  diagnosticQueueUnsubscribe=unsubscribe;diagnosticQueueUid=user.uid
+ }catch(error){
+  clearDiagnosticQueue((error.message||'Could not load diagnostic cases.')+' • ডায়াগনস্টিক কেস লোড করা যায়নি।')
+ }
+}
+function diagnosticSexLabel(sex){
+ return {male:'Male • পুরুষ',female:'Female • মহিলা',other:'Other • অন্যান্য'}[sex]||sex
+}
+async function openDiagnosticBrief(caseRecord){
+ selectedDiagnosticCase=caseRecord;
+ $('#brief-patient-name').textContent=caseRecord.patientName;
+ $('#brief-patient-info').textContent=`${caseRecord.age} / ${diagnosticSexLabel(caseRecord.sex)}`;
+ $('#brief-token').textContent=caseRecord.tokenNumber;
+ $('#brief-center').textContent=caseRecord.centerName;
+ $('#brief-created-at').textContent=new Date(caseRecord.createdAt).toLocaleString();
+ $('#brief-scar-score').textContent=`${Number(caseRecord.pastScarPercent).toFixed(1)}%`;
+ $('#brief-rhythm-score').textContent=`${Number(caseRecord.futureRhythmPercent).toFixed(1)}%`;
+ $('#brief-symptoms').textContent=caseRecord.symptoms||'Not reported • জানানো হয়নি';
+ $('#brief-medications-labs').textContent=caseRecord.medicationsLabs||'Not reported • জানানো হয়নি';
+ showDiagnosticPane('brief');
+ if(caseRecord.reviewed){
+  $('#brief-review-value').textContent='Reviewed • পর্যালোচিত';
+  $('#diagnostic-review-status').textContent='This case was already reviewed. • এই কেসটি আগেই পর্যালোচনা করা হয়েছে।';
+  return
+ }
+ $('#brief-review-value').textContent='Reviewing… • পর্যালোচনা হচ্ছে…';
+ $('#diagnostic-review-status').textContent='Marking this case as reviewed… • কেসটি পর্যালোচিত হিসেবে চিহ্নিত হচ্ছে…';
+ try{
+  const changed=await window.KAVIRO_FIREBASE.markDiagnosticCaseReviewed(caseRecord.id);
+  selectedDiagnosticCase={...caseRecord,reviewed:true};
+  $('#brief-review-value').textContent='Reviewed • পর্যালোচিত';
+  $('#diagnostic-review-status').textContent=changed
+   ?'Case marked reviewed in Firestore. • Firestore-এ কেসটি পর্যালোচিত হিসেবে চিহ্নিত হয়েছে।'
+   :'This case was already reviewed. • এই কেসটি আগেই পর্যালোচনা করা হয়েছে।'
+ }catch(error){
+  $('#brief-review-value').textContent='Review status not saved • পর্যালোচনার অবস্থা সংরক্ষিত হয়নি';
+  $('#diagnostic-review-status').textContent=(error.message||'Could not mark this case reviewed.')+' • কেসটি পর্যালোচিত হিসেবে সংরক্ষণ করা যায়নি।'
+ }
+}
+$('#diagnostic-back').onclick=()=>showDiagnosticPane('desk');
+$('#diagnostic-print-button').onclick=()=>{
+ if(!selectedDiagnosticCase){
+  $('#diagnostic-review-status').textContent='Choose a case from the queue first. • আগে কিউ থেকে একটি কেস বাছুন।';
+  return
+ }
+ printKaviroDocument('print-diagnostic')
+};
+$('#diagnostic-case-form').addEventListener('submit',async event=>{
+ event.preventDefault();
+ const form=event.currentTarget,submit=$('#diagnostic-submit'),file=$('#diagnostic-ecg-file').files[0];
+ if(!window.KAVIRO_FIREBASE){
+  $('#diagnostic-form-status').textContent='Firebase is not ready. Check the connection and retry. • Firebase প্রস্তুত নয়। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।';
+  return
+ }
+ if(!window.KAVIRO_FIREBASE?.auth?.currentUser){
+  $('#diagnostic-form-status').textContent='Sign in to save diagnostic cases. • ডায়াগনস্টিক কেস সংরক্ষণে লগইন করুন।';
+  return
+ }
+ if(typeof window.KAVIRO_AI?.scanECG!=='function'||typeof window.KAVIRO_FIREBASE?.saveDiagnosticCase!=='function'){
+  $('#diagnostic-form-status').textContent='ECG service or Firebase is unavailable. Retry after reconnecting. • ECG সার্ভিস বা Firebase পাওয়া যাচ্ছে না। সংযোগ করে আবার চেষ্টা করুন।';
+  return
+ }
+ if(!file||!/\.(csv|txt|pdf|jpg|jpeg|png|webp)$/i.test(file.name)){
+  $('#diagnostic-form-status').textContent='Choose a supported ECG file (CSV, TXT, PDF, JPG, PNG, WEBP). • সমর্থিত ECG ফাইল বাছুন (CSV, TXT, PDF, JPG, PNG, WEBP)।';
+  return
+ }
+ submit.disabled=true;
+ let analysisCompleted=false;
+ $('#diagnostic-form-status').textContent='Analyzing ECG with the existing service… • বিদ্যমান সার্ভিসে ECG বিশ্লেষণ হচ্ছে…';
+ try{
+  const result=await window.KAVIRO_AI.scanECG(file);
+  const pastScarPercent=result?.past_scar_percent,futureRhythmPercent=result?.future_rhythm_percent;
+  if(
+   typeof pastScarPercent!=='number'||!Number.isFinite(pastScarPercent)||pastScarPercent<0||pastScarPercent>100||
+   typeof futureRhythmPercent!=='number'||!Number.isFinite(futureRhythmPercent)||futureRhythmPercent<0||futureRhythmPercent>100
+  )throw new Error('The server returned invalid ECG scores.');
+  analysisCompleted=true;
+  const caseId=await window.KAVIRO_FIREBASE.saveDiagnosticCase({
+   centerName:$('#diagnostic-center').value,
+   tokenNumber:$('#diagnostic-token').value,
+   patientName:$('#diagnostic-patient').value,
+   age:Number($('#diagnostic-age').value),
+   sex:$('#diagnostic-sex').value,
+   symptoms:$('#diagnostic-symptoms').value,
+   medicationsLabs:$('#diagnostic-medications-labs').value,
+   pastScarPercent,
+   futureRhythmPercent
+  });
+  const centerName=$('#diagnostic-center').value;
+  form.reset();
+  $('#diagnostic-center').value=centerName;
+  $('#diagnostic-form-status').textContent=
+   `Case ${caseId} saved. ECG ${pastScarPercent.toFixed(1)}% / ${futureRhythmPercent.toFixed(1)}%. • কেস সংরক্ষিত। ECG ফল ${pastScarPercent.toFixed(1)}% / ${futureRhythmPercent.toFixed(1)}%。`;
+ }catch(error){
+  const detail=error.message||'Please retry.';
+  $('#diagnostic-form-status').textContent=analysisCompleted
+   ?`ECG analysis finished, but the case was not saved: ${detail} • ECG বিশ্লেষণ হয়েছে, কিন্তু কেস সংরক্ষণ হয়নি।`
+   :`ECG analysis failed: ${detail} • ECG বিশ্লেষণ করা যায়নি।`
+ }finally{submit.disabled=false}
+});
+new MutationObserver(()=>{
+ if(document.body.dataset.view==='diagnostics')startDiagnosticQueueWatch();
+ else stopDiagnosticQueueWatch()
+}).observe(document.body,{attributes:true,attributeFilter:['data-view']});
+window.addEventListener('kaviro:firebase-auth',event=>{
+ if(!event.detail?.user){
+  stopDiagnosticQueueWatch();
+  diagnosticAuthUid=null;
+  clearDiagnosticBrief();
+  $('#diagnostic-case-form').reset();
+  showDiagnosticPane('desk');
+  clearDiagnosticQueue('Sign in to load cases. • কেস দেখতে লগইন করুন।');
+  return
+ }
+ if(diagnosticAuthUid&&diagnosticAuthUid!==event.detail.user.uid){
+  stopDiagnosticQueueWatch();
+  clearDiagnosticBrief();
+  $('#diagnostic-case-form').reset();
+  showDiagnosticPane('desk');
+  clearDiagnosticQueue('Account changed. Loading its private queue… • অ্যাকাউন্ট বদলেছে। নতুন অ্যাকাউন্টের ব্যক্তিগত কিউ লোড হচ্ছে…')
+ }
+ diagnosticAuthUid=event.detail.user.uid;
+ startDiagnosticQueueWatch()
+});
 gather(homeEls(),'enter');
 
 
@@ -1747,7 +2403,16 @@ function gTick(){const left=GEND?Math.max(0,Math.ceil((GEND-Date.now())/1000)):3
  $('#gbar').style.width=(left/3600*100)+'%'}
 const gStart=()=>{GEND=Date.now()+3600000;gTick()};
 setInterval(gTick,250);gTick();$('#grst').onclick=gStart;
-$('#gprint').onclick=()=>{$('#refslip').hidden=false;$('#refslip .rtime').textContent=new Date().toLocaleString();window.print()};
+function printKaviroDocument(mode){
+ document.body.classList.remove('print-kiosk','print-referral','print-diagnostic');
+ document.body.classList.add(mode);
+ window.addEventListener('afterprint',()=>{
+  document.body.classList.remove('print-kiosk','print-referral','print-diagnostic');
+  $('#kiosk-print').hidden=true
+ },{once:true});
+ window.print()
+}
+$('#gprint').onclick=()=>{$('#refslip').hidden=false;$('#refslip .rtime').textContent=new Date().toLocaleString();printKaviroDocument('print-referral')};
 $('#eb1').onclick=()=>eGo(1);$('#eb2').onclick=()=>eGo(2);
 
 /* Hospital finder */
@@ -2187,6 +2852,58 @@ h1,h2,h3{color:#111827}
 #check .stage:not(.fan) .qc.p1{--x:0px}
 #check .stage:not(.fan) .qc.p2{--x:calc(var(--W)*.03 + 96px)}
 #check .stage:not(.fan) .qc.p1 .qh,#check .stage:not(.fan) .qc.p2 .qh{opacity:.9}
+}
+</style>
+
+<style id="sidebar-glass-navigation">
+@media (min-width:901px) and (min-height:561px){
+ #rail{overflow:hidden}
+ #rail nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;box-sizing:border-box;padding:6px;gap:8px}
+ #rail nav::-webkit-scrollbar{display:none}
+ #rail nav button,body[data-view] #rail nav button{
+  box-sizing:border-box;width:100%!important;min-height:68px;flex:0 0 auto;margin:0!important;padding:8px 4px;
+  gap:4px;border:1px solid rgba(255,255,255,.15)!important;border-radius:15px!important;
+  background:rgba(255,255,255,.065)!important;color:#F3F4F6!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.16)!important;
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease
+ }
+ #rail nav button svg{flex:none;width:21px;height:21px;margin:0 0 2px}
+ #rail nav button .l1{font-size:.62rem;line-height:1.12;text-align:center;overflow-wrap:anywhere}
+ #rail nav button .l2{font-size:.64rem;line-height:1.14;text-align:center;overflow-wrap:anywhere}
+ #rail nav button:hover,body[data-view] #rail nav button:hover{
+  border-color:rgba(255,255,255,.28)!important;background:rgba(255,255,255,.13)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 8px 20px rgba(0,0,0,.2)!important;transform:translateY(-1px)
+ }
+ #rail nav button.on,#rail nav button.on:hover,body[data-view] #rail nav button.on{
+  border-color:rgba(190,242,100,.72)!important;
+  background:linear-gradient(145deg,rgba(132,204,22,.2),rgba(255,255,255,.1))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(132,204,22,.12),0 8px 22px rgba(0,0,0,.22)!important
+ }
+ #rail nav button:focus-visible{outline:2px solid rgba(190,242,100,.9);outline-offset:1px}
+}
+@media (min-width:700px) and (max-width:900px) and (min-height:561px){
+ body[data-view=home] #rail{overflow:hidden}
+ body[data-view=home] #rail nav{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;box-sizing:border-box;padding:6px;gap:7px}
+ body[data-view=home] #rail nav::-webkit-scrollbar{display:none}
+ body[data-view=home] #rail nav button{
+  box-sizing:border-box;width:100%!important;min-height:64px;flex:0 0 auto;margin:0!important;padding:7px 3px;
+  gap:3px;border:1px solid rgba(255,255,255,.15)!important;border-radius:14px!important;
+  background:rgba(255,255,255,.065)!important;color:#F3F4F6!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 6px 18px rgba(0,0,0,.16)!important;
+  backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);
+  transition:background .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease
+ }
+ body[data-view=home] #rail nav button svg{flex:none;width:20px;height:20px;margin:0 0 2px}
+ body[data-view=home] #rail nav button .l1{font-size:.61rem;line-height:1.1;text-align:center;overflow-wrap:anywhere}
+ body[data-view=home] #rail nav button .l2{font-size:.63rem;line-height:1.12;text-align:center;overflow-wrap:anywhere}
+ body[data-view=home] #rail nav button:hover{border-color:rgba(255,255,255,.28)!important;background:rgba(255,255,255,.13)!important;transform:translateY(-1px)}
+ body[data-view=home] #rail nav button.on,body[data-view=home] #rail nav button.on:hover{
+  border-color:rgba(190,242,100,.72)!important;
+  background:linear-gradient(145deg,rgba(132,204,22,.2),rgba(255,255,255,.1))!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 0 1px rgba(132,204,22,.12),0 8px 22px rgba(0,0,0,.22)!important
+ }
+ body[data-view=home] #rail nav button:focus-visible{outline:2px solid rgba(190,242,100,.9);outline-offset:1px}
 }
 </style>
 

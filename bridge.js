@@ -1,6 +1,14 @@
 (() => {
   "use strict";
 
+  const firebaseMethod = name => {
+    const method = window.KAVIRO_FIREBASE?.[name];
+    if (typeof method !== "function") {
+      throw new Error("Firebase is not ready. Retry after signing in.");
+    }
+    return method.bind(window.KAVIRO_FIREBASE);
+  };
+
   const API = {
     async requestJSON(url, options = {}) {
       const response = await fetch(url, options);
@@ -55,6 +63,62 @@
       });
       window.KAVIRO_FIREBASE?.track("kaviro_scan_report", { has_file: Boolean(file) });
       return res;
+    },
+
+    async recordCampScreening(campCode, zone) {
+      const code = String(campCode || "").trim().toUpperCase();
+      if (!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(code)) {
+        throw new Error("Camp Code must be 3–32 letters, numbers, hyphens, or underscores.");
+      }
+      if (!["good", "watch", "risk"].includes(zone)) {
+        throw new Error("Select a valid screening zone.");
+      }
+
+      return firebaseMethod("incrementCampZoneCount")(code, zone);
+    },
+
+    async getCampZoneCounts(campCode) {
+      const code = String(campCode || "").trim().toUpperCase();
+      if (!/^[A-Z0-9][A-Z0-9_-]{2,31}$/.test(code)) {
+        throw new Error("Camp Code must be 3–32 letters, numbers, hyphens, or underscores.");
+      }
+      return firebaseMethod("getCampZoneCounts")(code);
+    },
+
+    async saveMedicationRefill(payload = {}) {
+      const medicineName = String(payload.medicineName || "").trim();
+      const intervalDays = Number(payload.intervalDays);
+      if (!medicineName || medicineName.length > 120) {
+        throw new Error("Enter a medicine name of 1–120 characters.");
+      }
+      if (![15, 30].includes(intervalDays)) {
+        throw new Error("Choose a 15-day or 30-day reminder.");
+      }
+
+      return firebaseMethod("saveMedicationRefill")({
+        medicineName,
+        intervalDays
+      });
+    },
+
+    async listMedicationRefills() {
+      return firebaseMethod("listMedicationRefills")();
+    },
+
+    async markMedicationRefilled(id) {
+      const refillId = String(id || "").trim();
+      if (!refillId || refillId.includes("/")) {
+        throw new Error("Invalid refill reminder.");
+      }
+      return firebaseMethod("markMedicationRefilled")(refillId);
+    },
+
+    async deleteMedicationRefill(id) {
+      const refillId = String(id || "").trim();
+      if (!refillId || refillId.includes("/")) {
+        throw new Error("Invalid refill reminder.");
+      }
+      return firebaseMethod("deleteMedicationRefill")(refillId);
     },
 
     openNearestCardiacHospital() {
@@ -179,7 +243,9 @@
       footer.append(
         document.createTextNode("Confidence • আস্থা: "),
         confidence,
-        document.createTextNode(" • Confirm with a doctor or pharmacist.")
+        document.createTextNode(
+          " • Confirm with a doctor or pharmacist. KAVIRO is a screening aid, not a diagnosis. • ডাক্তার বা ফার্মাসিস্টের সাথে নিশ্চিত করুন। কাভিরো স্ক্রিনিং সহায়ক, রোগ নির্ণয় নয়।"
+        )
       );
 
       panel.append(heading, category, footer);

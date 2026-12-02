@@ -35,6 +35,202 @@ service cloud.firestore {
         && resource.data.uid == request.auth.uid;
       allow update, delete: if false;
     }
+    match /health_camp_counters/{counterId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll([
+          'campCode',
+          'zone',
+          'count',
+          'updatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'campCode',
+          'zone',
+          'count',
+          'updatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.campCode is string
+        && request.resource.data.campCode.matches('^[A-Z0-9][A-Z0-9_-]{2,31}$')
+        && request.resource.data.zone in ['good', 'watch', 'risk']
+        && counterId == request.resource.data.campCode + '_' + request.resource.data.zone
+        && request.resource.data.count is int
+        && request.resource.data.count == 1
+        && request.resource.data.updatedByUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if request.auth != null
+        && request.resource.data.keys().hasAll([
+          'campCode',
+          'zone',
+          'count',
+          'updatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'campCode',
+          'zone',
+          'count',
+          'updatedByUid',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.campCode == resource.data.campCode
+        && request.resource.data.zone == resource.data.zone
+        && request.resource.data.count is int
+        && request.resource.data.count == resource.data.count + 1
+        && request.resource.data.count <= 10000000
+        && request.resource.data.updatedByUid == request.auth.uid
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+    }
+    match /medication_refills/{refillId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll([
+          'uid',
+          'medicineName',
+          'intervalDays',
+          'startedAt',
+          'nextRefillAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid',
+          'medicineName',
+          'intervalDays',
+          'startedAt',
+          'nextRefillAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.medicineName is string
+        && request.resource.data.medicineName.size() > 0
+        && request.resource.data.medicineName.size() <= 120
+        && request.resource.data.intervalDays is int
+        && request.resource.data.intervalDays in [15, 30]
+        && request.resource.data.startedAt is timestamp
+        && request.resource.data.nextRefillAt is timestamp
+        && request.resource.data.nextRefillAt > request.resource.data.startedAt
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow read: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+      allow update: if request.auth != null
+        && resource.data.uid == request.auth.uid
+        && request.resource.data.keys().hasAll([
+          'uid',
+          'medicineName',
+          'intervalDays',
+          'startedAt',
+          'nextRefillAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid',
+          'medicineName',
+          'intervalDays',
+          'startedAt',
+          'nextRefillAt',
+          'createdAt',
+          'updatedAt'
+        ])
+        && request.resource.data.uid == resource.data.uid
+        && request.resource.data.medicineName == resource.data.medicineName
+        && request.resource.data.intervalDays == resource.data.intervalDays
+        && request.resource.data.startedAt == resource.data.startedAt
+        && request.resource.data.nextRefillAt is timestamp
+        && request.resource.data.nextRefillAt > request.time
+        && request.resource.data.createdAt == resource.data.createdAt
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+    }
+    match /diagnostic_cases/{caseId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll([
+          'centerName',
+          'tokenNumber',
+          'patientName',
+          'age',
+          'sex',
+          'symptoms',
+          'medicationsLabs',
+          'pastScarPercent',
+          'futureRhythmPercent',
+          'createdByUid',
+          'createdAt',
+          'reviewed',
+          'reviewedAt',
+          'reviewedByUid'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'centerName',
+          'tokenNumber',
+          'patientName',
+          'age',
+          'sex',
+          'symptoms',
+          'medicationsLabs',
+          'pastScarPercent',
+          'futureRhythmPercent',
+          'createdByUid',
+          'createdAt',
+          'reviewed',
+          'reviewedAt',
+          'reviewedByUid'
+        ])
+        && request.resource.data.createdByUid == request.auth.uid
+        && request.resource.data.centerName is string
+        && request.resource.data.centerName.size() > 0
+        && request.resource.data.centerName.size() <= 120
+        && request.resource.data.tokenNumber is string
+        && request.resource.data.tokenNumber.size() > 0
+        && request.resource.data.tokenNumber.size() <= 80
+        && request.resource.data.patientName is string
+        && request.resource.data.patientName.size() > 0
+        && request.resource.data.patientName.size() <= 120
+        && request.resource.data.age is int
+        && request.resource.data.age >= 0
+        && request.resource.data.age <= 120
+        && request.resource.data.sex in ['male', 'female', 'other']
+        && request.resource.data.symptoms is string
+        && request.resource.data.symptoms.size() <= 1200
+        && request.resource.data.medicationsLabs is string
+        && request.resource.data.medicationsLabs.size() <= 1600
+        && request.resource.data.pastScarPercent is number
+        && request.resource.data.pastScarPercent >= 0
+        && request.resource.data.pastScarPercent <= 100
+        && request.resource.data.futureRhythmPercent is number
+        && request.resource.data.futureRhythmPercent >= 0
+        && request.resource.data.futureRhythmPercent <= 100
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.reviewed == false
+        && request.resource.data.reviewedAt == null
+        && request.resource.data.reviewedByUid == null;
+      allow read: if request.auth != null
+        && resource.data.createdByUid == request.auth.uid;
+      allow update: if request.auth != null
+        && resource.data.createdByUid == request.auth.uid
+        && resource.data.reviewed == false
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'reviewed',
+          'reviewedAt',
+          'reviewedByUid'
+        ])
+        && request.resource.data.reviewed == true
+        && request.resource.data.reviewedAt == request.time
+        && request.resource.data.reviewedByUid == request.auth.uid;
+      allow delete: if false;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

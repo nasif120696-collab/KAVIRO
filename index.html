@@ -1778,7 +1778,7 @@ function hPick(els,me){
  const skip=/eye|dental|veterinary|animal|mental|maternity|skin|চক্ষু|দন্ত|পশু/i,top=/heart|cardi|medical college|specialized|sadar|general hospital|হৃদ|মেডিকেল কলেজ|সদর/i;
  const seen=new Set();
  return els.map(e=>{const g=e.tags||{},c=e.center||e;return{n:g['name:en']||g.name,lat:c.lat,lon:c.lon,p:top.test((g.name||'')+' '+(g['name:en']||'')+' '+(g['healthcare:speciality']||''))?0:1}})
-  .filter(h=>h.n&&h.lat&&!skip.test(h.n)&&hMin(hKm(me,h))<60)
+  .filter(h=>h.n&&Number.isFinite(h.lat)&&Number.isFinite(h.lon)&&!skip.test(h.n))
   .sort((a,b)=>a.p-b.p||hKm(me,a)-hKm(me,b))
   .filter(h=>{const k=h.n.toLowerCase();if(seen.has(k))return false;seen.add(k);return true}).slice(0,4)}
 function hLocationError(error){
@@ -1786,6 +1786,17 @@ function hLocationError(error){
  if(error&&error.code===2)return 'Your device could not determine your location. Check device location services and retry. Showing Khulna defaults. • ডিভাইসের লোকেশন পাওয়া যায়নি। Location service চালু করে আবার চেষ্টা করুন। খুলনার হাসপাতাল দেখানো হচ্ছে।';
  if(error&&error.code===3)return 'The location request timed out. Check browser permission and device location, then retry. Showing Khulna defaults. • লোকেশন পেতে সময় শেষ হয়েছে। Browser permission ও device location দেখে আবার চেষ্টা করুন। খুলনার হাসপাতাল দেখানো হচ্ছে।';
  return 'Location could not be read. Check browser permission and retry. Showing Khulna defaults. • লোকেশন পড়া যায়নি। Browser permission দেখে আবার চেষ্টা করুন। খুলনার হাসপাতাল দেখানো হচ্ছে。';
+}
+function hShowFallback(st,me,message){
+ HLIST=HDEF.filter(h=>hKm(me,h)<=25).sort((a,b)=>hKm(me,a)-hKm(me,b));
+ st.textContent=message;
+ if(HLIST.length)st.append(document.createTextNode(' Showing nearby Khulna defaults. • কাছের খুলনার হাসপাতাল দেখানো হচ্ছে। '));
+ else st.append(document.createTextNode(' '));
+ const link=document.createElement('a');
+ link.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('cardiac hospital near '+me.lat+','+me.lon);
+ link.target='_blank';link.rel='noopener noreferrer';
+ link.textContent='Search Google Maps • Google Maps-এ খুঁজুন';
+ st.appendChild(link);
 }
 $('#esearch').onclick=()=>{if(EBUSY)return;eGo(2);if(!HLIST)HLIST=HDEF;const st=$('#gstat');
  if(HBUSY)return;
@@ -1801,8 +1812,8 @@ $('#esearch').onclick=()=>{if(EBUSY)return;eGo(2);if(!HLIST)HLIST=HDEF;const st=
   st.textContent='Location found. Searching nearby hospitals… • লোকেশন পাওয়া গেছে। কাছের হাসপাতাল খোঁজা হচ্ছে…';hDraw(false);
   try{const f=hPick(await hQuery(me),me);
    if(f.length){HLIST=f;st.textContent='Hospitals near you • আপনার কাছের হাসপাতাল'}
-   else st.textContent='None found within 1 hour. Call 999. Showing Khulna defaults. • ১ ঘণ্টার মধ্যে পাওয়া যায়নি। ৯৯৯-এ কল করুন।'}
-  catch(e){console.error('Live hospital search failed:',e);st.textContent='Live search failed. Showing Khulna defaults. • সার্চ করা যায়নি। খুলনার হাসপাতাল দেখানো হচ্ছে।'}
+   else hShowFallback(st,me,'No hospitals found in map data. • মানচিত্রে হাসপাতাল পাওয়া যায়নি। Call 999 in an emergency. • জরুরি অবস্থায় ৯৯৯-এ কল করুন।')}
+  catch(e){console.error('Live hospital search failed:',e);hShowFallback(st,me,'Live hospital search is temporarily unavailable. • লাইভ সার্চ সাময়িকভাবে বন্ধ।')}
   hDraw(false);HBUSY=false;
  };
  const onLocationError=error=>{if(locationResolved)return;finishLocationRequest();HBUSY=false;st.textContent=hLocationError(error)};

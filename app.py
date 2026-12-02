@@ -41,7 +41,7 @@ MODELS_DIR = BASE_DIR / "Models"
 
 app = FastAPI(title="KAVIRO AI Engine")
 logger = logging.getLogger(__name__)
-_HOSPITAL_CACHE_TTL = 300
+_HOSPITAL_CACHE_TTL = 900
 _HOSPITAL_REQUEST_WAIT_TIMEOUT = 23
 _hospital_cache: dict[tuple[float, float], tuple[float, dict[str, object]]] = {}
 _hospital_requests: dict[tuple[float, float], Future[dict[str, object]]] = {}
@@ -522,17 +522,19 @@ def serve_firebase_init():
 
 
 def _fetch_nearby_hospitals(lat: float, lon: float) -> dict[str, object]:
-    query = (
-        f'[out:json][timeout:10];nwr["amenity"="hospital"]'
-        f'(around:8000,{lat:.6f},{lon:.6f});out center tags;'
-    )
-    encoded_query = urlencode({"data": query})
     providers = (
-        ("https://maps.mail.ru/osm/tools/overpass/api/interpreter", "GET", 13),
-        ("https://overpass-api.de/api/interpreter", "POST", 8),
+        ("https://overpass.openstreetmap.fr/api/interpreter", "GET", 7, 3000),
+        ("https://maps.mail.ru/osm/tools/overpass/api/interpreter", "GET", 7, 8000),
+        ("https://overpass-api.de/api/interpreter", "POST", 7, 8000),
     )
+    saw_empty_result = False
 
-    for endpoint, method, timeout in providers:
+    for endpoint, method, timeout, radius in providers:
+        query = (
+            f'[out:json][timeout:7];nwr["amenity"="hospital"]'
+            f'(around:{radius},{lat:.6f},{lon:.6f});out center tags qt;'
+        )
+        encoded_query = urlencode({"data": query})
         request_url = f"{endpoint}?{encoded_query}" if method == "GET" else endpoint
         body = None if method == "GET" else encoded_query.encode("utf-8")
         request = Request(
@@ -548,11 +550,17 @@ def _fetch_nearby_hospitals(lat: float, lon: float) -> dict[str, object]:
                 payload = json.load(response)
             if not isinstance(payload, dict) or not isinstance(
                 payload.get("elements"), list
-            ):
+            ) or payload.get("remark"):
                 raise ValueError("Overpass response has no elements list.")
+            if not payload["elements"]:
+                saw_empty_result = True
+                continue
             return {"elements": payload["elements"]}
         except (OSError, ValueError) as exc:
             logger.warning("Hospital search provider %s failed: %s", endpoint, exc)
+
+    if saw_empty_result:
+        return {"elements": []}
 
     raise HTTPException(
         status_code=502,

@@ -42,9 +42,11 @@ MODELS_DIR = BASE_DIR / "Models"
 app = FastAPI(title="KAVIRO AI Engine")
 logger = logging.getLogger(__name__)
 _HOSPITAL_CACHE_TTL = 900
-_HOSPITAL_REQUEST_WAIT_TIMEOUT = 23
+_HOSPITAL_REQUEST_WAIT_TIMEOUT = 32
 _hospital_cache: dict[tuple[float, float], tuple[float, dict[str, object]]] = {}
-_hospital_requests: dict[tuple[float, float], Future[dict[str, object]]] = {}
+_hospital_requests: dict[
+    tuple[float, float], Future[tuple[dict[str, object], bool]]
+] = {}
 _hospital_requests_lock = Lock()
 
 app.add_middleware(
@@ -521,17 +523,86 @@ def serve_firebase_init():
     return FileResponse(str(firebase_path), media_type="application/javascript")
 
 
-def _fetch_nearby_hospitals(lat: float, lon: float) -> dict[str, object]:
+def _fetch_google_nearby_hospitals(
+    lat: float, lon: float, api_key: str
+) -> dict[str, object]:
+    request_data = json.dumps(
+        {
+            "includedTypes": ["hospital"],
+            "maxResultCount": 20,
+            "rankPreference": "DISTANCE",
+            "regionCode": "BD",
+            "languageCode": "en",
+            "locationRestriction": {
+                "circle": {
+                    "center": {"latitude": lat, "longitude": lon},
+                    "radius": 10000,
+                }
+            },
+        }
+    ).encode("utf-8")
+    request = Request(
+        "https://places.googleapis.com/v1/places:searchNearby",
+        data=request_data,
+        headers={
+            "Content-Type": "application/json",
+            "X-Goog-Api-Key": api_key,
+            "X-Goog-FieldMask": "places.displayName,places.location",
+        },
+    )
+    with urlopen(request, timeout=8) as response:
+        payload = json.load(response)
+    if not isinstance(payload, dict) or not isinstance(payload.get("places", []), list):
+        raise ValueError("Google Places response has an invalid places list.")
+
+    elements = []
+    for place in payload.get("places", []):
+        if not isinstance(place, dict):
+            continue
+        display_name = place.get("displayName")
+        location = place.get("location")
+        name = display_name.get("text") if isinstance(display_name, dict) else None
+        if not isinstance(name, str) or not isinstance(location, dict):
+            continue
+        try:
+            place_lat = float(location["latitude"])
+            place_lon = float(location["longitude"])
+        except (KeyError, TypeError, ValueError):
+            continue
+        if not (-90 <= place_lat <= 90 and -180 <= place_lon <= 180):
+            continue
+        elements.append(
+            {
+                "tags": {"name": name},
+                "center": {"lat": place_lat, "lon": place_lon},
+            }
+        )
+
+    return {"elements": elements, "source": "Google Maps"}
+
+
+def _fetch_nearby_hospitals(
+    lat: float, lon: float
+) -> tuple[dict[str, object], bool]:
+    api_key = os.environ.get("GOOGLE_MAPS_API_KEY", "").strip()
+    if api_key:
+        try:
+            result = _fetch_google_nearby_hospitals(lat, lon, api_key)
+            if result["elements"]:
+                return result, False
+        except (OSError, ValueError) as exc:
+            logger.warning("Google Places hospital search failed: %s", exc)
+
     providers = (
-        ("https://overpass.openstreetmap.fr/api/interpreter", "GET", 7, 3000),
-        ("https://maps.mail.ru/osm/tools/overpass/api/interpreter", "GET", 7, 8000),
-        ("https://overpass-api.de/api/interpreter", "POST", 7, 8000),
+        ("https://overpass.openstreetmap.fr/api/interpreter", "GET", 10, 3000, 9),
+        ("https://maps.mail.ru/osm/tools/overpass/api/interpreter", "GET", 6, 8000, 5),
+        ("https://overpass-api.de/api/interpreter", "POST", 6, 8000, 5),
     )
     saw_empty_result = False
 
-    for endpoint, method, timeout, radius in providers:
+    for endpoint, method, timeout, radius, query_timeout in providers:
         query = (
-            f'[out:json][timeout:7];nwr["amenity"="hospital"]'
+            f'[out:json][timeout:{query_timeout}];nwr["amenity"="hospital"]'
             f'(around:{radius},{lat:.6f},{lon:.6f});out center tags qt;'
         )
         encoded_query = urlencode({"data": query})
@@ -555,12 +626,12 @@ def _fetch_nearby_hospitals(lat: float, lon: float) -> dict[str, object]:
             if not payload["elements"]:
                 saw_empty_result = True
                 continue
-            return {"elements": payload["elements"]}
+            return {"elements": payload["elements"], "source": "OpenStreetMap"}, True
         except (OSError, ValueError) as exc:
             logger.warning("Hospital search provider %s failed: %s", endpoint, exc)
 
     if saw_empty_result:
-        return {"elements": []}
+        return {"elements": [], "source": "OpenStreetMap"}, True
 
     raise HTTPException(
         status_code=502,
@@ -590,7 +661,10 @@ def nearby_hospitals(search: HospitalSearchInput):
 
     if not is_request_owner:
         try:
-            return pending.result(timeout=_HOSPITAL_REQUEST_WAIT_TIMEOUT)
+            result, _cacheable = pending.result(
+                timeout=_HOSPITAL_REQUEST_WAIT_TIMEOUT
+            )
+            return result
         except FutureTimeoutError as exc:
             raise HTTPException(
                 status_code=504,
@@ -598,10 +672,11 @@ def nearby_hospitals(search: HospitalSearchInput):
             ) from exc
 
     try:
-        result = _fetch_nearby_hospitals(search.lat, search.lon)
-        with _hospital_requests_lock:
-            _hospital_cache[key] = (monotonic(), result)
-        pending.set_result(result)
+        result, cacheable = _fetch_nearby_hospitals(search.lat, search.lon)
+        if cacheable:
+            with _hospital_requests_lock:
+                _hospital_cache[key] = (monotonic(), result)
+        pending.set_result((result, cacheable))
         return result
     except HTTPException as exc:
         pending.set_exception(exc)

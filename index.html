@@ -1766,13 +1766,13 @@ function hDraw(anim){const box=$('#hlist');if(!HLIST)HLIST=HDEF;
   h.t=bd;h.far=far;
   return '<div class="e5-h" style="animation-delay:'+(250+i*700)+'ms"><div><b>'+hEsc(h.n)+'</b><span class="e5-bd'+far+'">'+bd+'</span></div><button class="btn" type="button" data-i="'+i+'">Select Hospital • নির্বাচন করুন</button></div>'}).join('')}
 async function hQuery(me){
- const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),23000);
+ const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),32000);
  try{
   const r=await fetch('/hospitals/nearby',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(me),signal:ctl.signal});
   const data=await r.json();
   if(!r.ok)throw new Error(data.detail||'Nearby hospital search failed.');
   if(!Array.isArray(data.elements))throw new Error('Hospital search response is invalid.');
-  return data.elements;
+  return {elements:data.elements,source:data.source};
  }finally{clearTimeout(t)}}
 function hPick(els,me){
  const skip=/eye|dental|veterinary|animal|mental|maternity|skin|চক্ষু|দন্ত|পশু/i,top=/heart|cardi|medical college|specialized|sadar|general hospital|হৃদ|মেডিকেল কলেজ|সদর/i;
@@ -1798,6 +1798,18 @@ function hShowFallback(st,me,message){
  link.textContent='Search Google Maps • Google Maps-এ খুঁজুন';
  st.appendChild(link);
 }
+function hAddAttribution(st,source){
+ const link=document.createElement('a');
+ if(source==='Google Maps'){
+  link.href='https://maps.google.com/';link.textContent='Google Maps';
+  link.setAttribute('translate','no');
+  link.style.cssText='font:400 12px Arial,sans-serif;color:#1f1f1f;letter-spacing:normal';
+ }else if(source==='OpenStreetMap'){
+  link.href='https://www.openstreetmap.org/copyright';link.textContent='© OpenStreetMap contributors';
+ }else return;
+ link.target='_blank';link.rel='noopener noreferrer';
+ st.append(document.createTextNode(' · '),link);
+}
 $('#esearch').onclick=()=>{if(EBUSY)return;eGo(2);if(!HLIST)HLIST=HDEF;const st=$('#gstat');
  if(HBUSY)return;
  if(!navigator.geolocation){st.textContent='Location is unavailable. This site needs HTTPS or localhost. Showing Khulna defaults. • Location সুবিধা নেই। HTTPS বা localhost-এ চালান। খুলনার হাসপাতাল দেখানো হচ্ছে।';return}
@@ -1810,8 +1822,8 @@ $('#esearch').onclick=()=>{if(EBUSY)return;eGo(2);if(!HLIST)HLIST=HDEF;const st=
   finishLocationRequest();
   const me={lat:p.coords.latitude,lon:p.coords.longitude};HME=me;HLIST=[...HDEF].sort((a,b)=>hKm(me,a)-hKm(me,b));
   st.textContent='Location found. Searching nearby hospitals… • লোকেশন পাওয়া গেছে। কাছের হাসপাতাল খোঁজা হচ্ছে…';hDraw(false);
-  try{const f=hPick(await hQuery(me),me);
-   if(f.length){HLIST=f;st.textContent='Hospitals near you • আপনার কাছের হাসপাতাল'}
+  try{const result=await hQuery(me),f=hPick(result.elements,me);
+   if(f.length){HLIST=f;st.textContent='Hospitals near you • আপনার কাছের হাসপাতাল';hAddAttribution(st,result.source)}
    else hShowFallback(st,me,'No hospitals found in map data. • মানচিত্রে হাসপাতাল পাওয়া যায়নি। Call 999 in an emergency. • জরুরি অবস্থায় ৯৯৯-এ কল করুন।')}
   catch(e){console.error('Live hospital search failed:',e);hShowFallback(st,me,'Live hospital search is temporarily unavailable. • লাইভ সার্চ সাময়িকভাবে বন্ধ।')}
   hDraw(false);HBUSY=false;

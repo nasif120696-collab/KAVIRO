@@ -499,9 +499,9 @@ class HospitalSearchInput(BaseModel):
 
 @app.get("/")
 def serve_ui():
-    html_path = BASE_DIR / "KAVIRO.html"
+    html_path = BASE_DIR / "index.html"
     if not html_path.exists():
-        raise HTTPException(status_code=404, detail="KAVIRO.html was not found.")
+        raise HTTPException(status_code=404, detail="index.html was not found.")
     return FileResponse(str(html_path))
 
 

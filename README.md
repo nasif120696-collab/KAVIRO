@@ -1,52 +1,80 @@
-# KAVIRO
+<div align="center">
 
-## Google Places hospital search
+<!-- Official KAVIRO Logo Banner -->
+<img src="./Logo.png" alt="KAVIRO Logo" width="420" style="border-radius: 18px;" />
 
-The backend uses Google Places Nearby Search (New) when `GOOGLE_MAPS_API_KEY`
-is set. Enable Places API (New) and billing in Google Cloud, and restrict the
-key to that API. This request uses the Nearby Search Pro SKU, which is
-billable; configure quotas and a budget.
+<br/><br/>
 
-In PowerShell, set the rotated, restricted key and then start the backend:
+<!-- Animated 3D-Style Typing Header -->
+<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=700&size=28&duration=3000&pause=1000&color=991B1B&center=true&vCenter=true&width=780&lines=KAVIRO+%E2%80%A2+Early+Cardiac+Guard;1D-CNN+ECG+Telemetry+%26+Silent+Symptom+Triage;B2B+Diagnostic+Suite+%26+Doctor's+30-Second+Brief" alt="KAVIRO Banner" />
 
-```powershell
-$env:GOOGLE_MAPS_API_KEY = "YOUR_RESTRICTED_API_KEY"
-.\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8765
-```
+<p align="center">
+  <strong>Quiet signs shouldn't go unnoticed. • নীরব লক্ষণগুলো অবহেলা করবেন না।</strong><br/>
+  An end-to-end Cardiovascular Screening & Clinical Triage Platform bridging Home Risk Checks, 1D-CNN ECG Waveform Digitization, Diagnostic Center Queues, and Doctor Pre-Consultation Briefs.
+</p>
 
-The key is read by the backend and must not be added to source files or GitHub.
-If Places is unavailable or the key is not configured, the backend falls back
-to OpenStreetMap Overpass providers.
+<!-- Live App & Action Buttons -->
+<p align="center">
+  <a href="https://kaviro-six.vercel.app" target="_blank">
+    <img src="https://img.shields.io/badge/🌐_Live_Web_App-kaviro--six.vercel.app-991B1B?style=for-the-badge" alt="Live Demo" />
+  </a>
+  <a href="https://github.com/nasif120696-collab" target="_blank">
+    <img src="https://img.shields.io/badge/GitHub-nasif120696--collab-1E293B?style=for-the-badge&logo=github" alt="GitHub Profile" />
+  </a>
+</p>
 
-## Vercel hospital search
+<!-- Tech Stack & Status Badges -->
+<p align="center">
+  <img src="https://img.shields.io/badge/Backend-FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Deep%20Learning-TensorFlow%201D--CNN-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white" />
+  <img src="https://img.shields.io/badge/Cloud-Firebase%20Auth%20%26%20Firestore-FFCA28?style=for-the-badge&logo=firebase&logoColor=black" />
+  <img src="https://img.shields.io/badge/Frontend-HTML5%20%7C%20Vanilla%20JS-1E293B?style=for-the-badge&logo=javascript&logoColor=white" />
+  <img src="https://img.shields.io/badge/Language-English%20%2B%20%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE-991B1B?style=for-the-badge" />
+</p>
 
-Vercel serves the frontend as a static site and uses
-`api/hospitals/nearby.py` for the live-search endpoint. Set
-`GOOGLE_MAPS_API_KEY` in the Vercel project under **Settings → Environment
-Variables** for Production (and Preview if needed), using a newly rotated key
-restricted to Places API (New). Redeploy after saving the variable. Without a
-configured key, the endpoint tries OpenStreetMap Overpass providers.
+> ⚠️ **Clinical Safety & Regulatory Disclaimer:** KAVIRO is a **preliminary screening and clinical workflow aid, not a medical diagnosis**. All scores and triage summaries must be verified by a licensed physician with a standard 12-lead ECG and clinical evaluation. In an emergency, call **999** immediately.
 
-## Clinic, camp, and refill tools
+</div>
 
-The Clinic Kiosk creates a printable, one-page pre-visit summary from the most
-recent Quick Check. The Patient ID is used only in the current browser session
-and on the printout; it is not sent to Firebase.
+---
 
-Health Camp Mode and Pharmacy Refill Companion require a signed-in Firebase
-account. Camp data is limited to aggregate Good/Watch/Risk counts by Camp Code;
-patient names and IDs are not saved with those counts. Refill records are
-private to the signed-in account. Browser refill notifications require
-permission and are checked only while KAVIRO is open.
+## 🌐 Live Deployment
 
-The Diagnostic & Doctor Portal saves patient details and ECG screening scores
-in the `diagnostic_cases` collection. Cases are readable only by the
-authenticated account that created them; the original ECG file is not stored
-in Firestore. The live queue shows the newest 100 cases for that account.
+* **Production Web Portal:** [https://kaviro-six.vercel.app](https://kaviro-six.vercel.app)
+* **Local AI Inference Engine:** FastAPI (`http://127.0.0.1:8000` / Interactive Swagger UI at `/docs`)
 
-Before using camp counters, refill records, or diagnostic cases in a deployed
-environment, deploy the updated Firestore rules and query index:
+---
 
-```powershell
-firebase deploy --only firestore:rules,firestore:indexes
-```
+## 🧭 System Architecture & 3D Data Pipeline
+
+```mermaid
+flowchart LR
+    subgraph Client ["🌐 Bilingual Web & B2B Portal (kaviro-six.vercel.app)"]
+        QC["❤️ 3-Step Quick Check<br/>(Silent Symptoms + Body Map)"]
+        ECG["📈 Clinic ECG Scanner<br/>(CSV / TXT / PDF / Image)"]
+        MED["💊 Meds & Lab Vault<br/>(BD Brands + Refill Tracker)"]
+        EMG["🚨 Emergency Responder<br/>(Geo-Hospital + 60m Timer)"]
+        B2B["🏥 Diagnostic & Doctor Suite<br/>(Live Queue + 30s Brief)"]
+    end
+
+    subgraph Engine ["⚙️ FastAPI AI Engine (app.py)"]
+        PRES["Present Risk Scaler & ML"]
+        DIGI["Waveform Digitizer<br/>(PyMuPDF + Grid Suppression)"]
+        CNN1["1D-CNN Past Scar (PTB)"]
+        CNN2["1D-CNN Future Rhythm (MIT-BIH)"]
+        NLP["Report & BD Medicine NLP"]
+        TTS["Offline Bangla TTS (eSpeak NG)"]
+    end
+
+    subgraph Cloud ["☁️ Firebase Cloud (kaviro-a2c7a)"]
+        AUTH["Firebase Authentication"]
+        DB["Cloud Firestore<br/>(diagnostic_cases & screening_summaries)"]
+        ANA["Firebase Analytics"]
+    end
+
+    QC --> PRES
+    ECG --> DIGI --> CNN1 & CNN2
+    MED --> NLP
+    QC --> TTS
+    B2B <--> DB
+    Client <--> AUTH & ANA

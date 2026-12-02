@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /screening_summaries/{summaryId} {
+      allow create: if request.auth != null
+        && request.resource.data.keys().hasAll([
+          'uid',
+          'source',
+          'pastScarPercent',
+          'futureRhythmPercent',
+          'summaryText',
+          'createdAt'
+        ])
+        && request.resource.data.keys().hasOnly([
+          'uid',
+          'source',
+          'pastScarPercent',
+          'futureRhythmPercent',
+          'summaryText',
+          'createdAt'
+        ])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.source is string
+        && request.resource.data.source.size() <= 80
+        && request.resource.data.pastScarPercent is number
+        && request.resource.data.pastScarPercent >= 0
+        && request.resource.data.pastScarPercent <= 100
+        && request.resource.data.futureRhythmPercent is number
+        && request.resource.data.futureRhythmPercent >= 0
+        && request.resource.data.futureRhythmPercent <= 100
+        && request.resource.data.summaryText is string
+        && request.resource.data.summaryText.size() <= 2000
+        && request.resource.data.createdAt == request.time;
+      allow read: if request.auth != null
+        && resource.data.uid == request.auth.uid;
+      allow update, delete: if false;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

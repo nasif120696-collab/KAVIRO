@@ -1,0 +1,14 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/hospitals/nearby",
+      "destination": "/api/hospitals/nearby"
+    }
+  ],
+  "functions": {
+    "api/hospitals/nearby.py": {
+      "maxDuration": 20
+    }
+  }
+}

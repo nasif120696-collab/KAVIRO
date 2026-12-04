@@ -2,6 +2,10 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "rewrites": [
     {
+      "source": "/predict/report",
+      "destination": "/api/predict/report"
+    },
+    {
       "source": "/hospitals/nearby",
       "destination": "/api/hospitals/nearby"
     }
@@ -9,6 +13,13 @@
   "functions": {
     "api/hospitals/nearby.py": {
       "maxDuration": 20
+    },
+    "api/predict/report.py": {
+      "maxDuration": 20,
+      "includeFiles": [
+        "Models/report_nlp_model.pkl",
+        "Models/medicines_200.csv"
+      ]
     }
   }
 }

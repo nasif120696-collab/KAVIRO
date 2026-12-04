@@ -9,9 +9,30 @@
     return method.bind(window.KAVIRO_FIREBASE);
   };
 
+  const apiBaseUrl =
+    window.location.protocol === "file:" ? "http://127.0.0.1:8765" : "";
+  const apiUrl = path => `${apiBaseUrl}${path}`;
+
   const API = {
+    url(path) {
+      return apiUrl(path);
+    },
+
     async requestJSON(url, options = {}) {
-      const response = await fetch(url, options);
+      let response;
+      try {
+        response = await fetch(apiUrl(url), options);
+      } catch {
+        if (window.location.protocol === "file:") {
+          throw new Error(
+            "Local KAVIRO server not reachable. Start it with .\\.venv\\Scripts\\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8765, then try again."
+          );
+        }
+        throw new Error(
+          "Could not connect to the KAVIRO server. Check your connection or deployment and try again."
+        );
+      }
+
       let data;
 
       try {
@@ -318,6 +339,8 @@
 
         try {
           const result = await API.scanReport(query);
+          const mmiss = document.getElementById("mmiss");
+          if (mmiss) mmiss.textContent = "";
 
           if (!result?.category) {
             resetPanel();
@@ -380,6 +403,9 @@
           input.disabled = true;
 
           try {
+            const mnote = document.getElementById("mnote");
+            if (mnote) mnote.textContent = "";
+
             if (isECG) {
               const result = await API.scanECG(file);
               window.dispatchEvent(

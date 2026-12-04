@@ -1334,7 +1334,7 @@ html{overflow-x:clip}
 <section class="view" id="meds">
  
  <div class="mgrid">
-  <div class="mcol mleft"><div class="mpanel"><div class="mhead"><h3 class="mh1">Scan Prescription or Lab Report • প্রেসক্রিপশন বা রিপোর্ট স্ক্যান করুন</h3><p class="mh2">JPG, PNG, or PDF • ছবি বা পিডিএফ ফাইল</p></div><div class="mbtns mbtns-main"><button class="btn alt" id="mpick" type="button">Choose File • ফাইল বাছাই</button><button class="btn" id="msample" type="button">Try Sample • নমুনা দেখুন</button></div><input type="file" id="mfile" accept=".jpg,.jpeg,.png,.pdf" hidden><p class="mnote" id="mnote"></p><div class="msearch"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" class="mq" list="mlist" placeholder="Search medicine or lab test • ওষুধ বা পরীক্ষার নাম লিখুন" autocomplete="off" aria-label="Medicine or lab name"><datalist id="mlist"><option value="Ecosprin"></option><option value="Clopidogrel"></option><option value="Atorvastatin"></option><option value="Rosuvastatin"></option><option value="Bisoprolol"></option><option value="Nitroglycerin"></option><option value="Troponin-I"></option><option value="LVEF %"></option></datalist><button id="mclear" class="mclear" type="button" aria-label="Clear search">&times;</button></div><p class="mnote" id="mmiss"></p><div class="mchips" id="mchips"></div></div></div>
+  <div class="mcol mleft"><div class="mpanel"><div class="mhead"><h3 class="mh1">Scan Prescription or Lab Report • প্রেসক্রিপশন বা রিপোর্ট স্ক্যান করুন</h3><p class="mh2">Text-based PDF supported; image OCR is not available yet • টেক্সট-ভিত্তিক PDF সমর্থিত; ছবির লেখা পড়া এখনো চালু নয়</p></div><div class="mbtns mbtns-main"><button class="btn alt" id="mpick" type="button">Choose File • ফাইল বাছাই</button><button class="btn" id="msample" type="button">Try Sample • নমুনা দেখুন</button></div><input type="file" id="mfile" accept=".jpg,.jpeg,.png,.pdf" hidden><p class="mnote" id="mnote"></p><div class="msearch"><svg class="mico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="mq" class="mq" list="mlist" placeholder="Search medicine or lab test • ওষুধ বা পরীক্ষার নাম লিখুন" autocomplete="off" aria-label="Medicine or lab name"><datalist id="mlist"><option value="Ecosprin"></option><option value="Clopidogrel"></option><option value="Atorvastatin"></option><option value="Rosuvastatin"></option><option value="Bisoprolol"></option><option value="Nitroglycerin"></option><option value="Troponin-I"></option><option value="LVEF %"></option></datalist><button id="mclear" class="mclear" type="button" aria-label="Clear search">&times;</button></div><p class="mnote" id="mmiss"></p><div class="mchips" id="mchips"></div></div></div>
  <div class="mcol">
    <div class="mstage" id="mstage"><div class="sring sr-top" aria-hidden="true"><i></i><s></s><b></b></div><div class="sring sr-bot" aria-hidden="true"><i></i><s></s><b></b></div><div class="sbeam sb-top" aria-hidden="true"></div><div class="sbeam sb-bot" aria-hidden="true"></div>
     <div id="capwrap" class="run" aria-hidden="true">
@@ -1428,9 +1428,9 @@ html{overflow-x:clip}
 </section>
 <section class="view" id="about">
  
- <div class="card"><span class="tag">MISSION • লক্ষ্য</span><h3>Quiet signs, caught early • <span class="bn">নীরব লক্ষণ, আগেভাগে ধরা</span></h3><p>Heart trouble can hide behind gastric-like burning or odd tiredness. KAVIRO helps families and clinics notice it sooner.<span class="bn">হৃদরোগ অনেক সময় সাধারণ গ্যাস্ট্রিক বা অস্বাভাবিক ক্লান্তির আড়ালে লুকিয়ে থাকে। কাভিরো পরিবার ও ক্লিনিককে তা আগেই বুঝতে সাহায্য করে।</span></p></div>
- <div class="card"><span class="tag">HOW TO USE • ব্যবহার</span><h3>Home or clinic • <span class="bn">ঘরে অথবা ক্লিনিক</span></h3><p>Quick Check is a 3-step, 30-second questionnaire. Clinic ECG reads a rhythm file for scar and rhythm patterns.<span class="bn">দ্রুত যাচাই ৩ ধাপের ৩০ সেকেন্ডের একটি প্রশ্নাবলী। ক্লিনিক ইসিজি ফাইল দেখে হৃদপিণ্ডের পুরোনো ক্ষত ও ছন্দের ধরন বুঝতে সাহায্য করে।</span></p></div>
- <div class="card"><span class="tag">SAFETY • সতর্কতা</span><h3>A screening aid only • <span class="bn">শুধু প্রাথমিক যাচাই</span></h3><p>This is not a diagnosis. In an emergency, go straight to a hospital.<span class="bn">এটি চূড়ান্ত রোগ নির্ণয় নয়। জরুরি অবস্থায় সরাসরি হাসপাতালে যান।</span></p></div>
+ <div class="card"><span class="tag">SCREENING &amp; REPORTS • স্ক্রিনিং ও রিপোর্ট</span><h3>Check early • <span class="bn">আগে থেকেই যাচাই</span></h3><p>Quick Check combines a three-step symptom check, body map and Good/Watch/Risk guidance. Clinic ECG analyzes uploaded or sample traces for past silent-scar and future-rhythm patterns. Scan text-based PDF reports, search medicines and lab tests, and try the built-in sample.<span class="bn">দ্রুত যাচাই তিন ধাপের লক্ষণ যাচাই, শরীরের মানচিত্র এবং Good/Watch/Risk নির্দেশনা দেয়। ক্লিনিক ECG আপলোড বা নমুনা তরঙ্গ থেকে পুরোনো নীরব ক্ষত ও ভবিষ্যৎ ছন্দের ধরন বিশ্লেষণ করে। টেক্সট-ভিত্তিক PDF রিপোর্ট বিশ্লেষণ করুন, ওষুধ ও ল্যাব পরীক্ষা খুঁজুন, অথবা নমুনা দেখুন।</span></p></div>
+ <div class="card"><span class="tag">CARE &amp; CLINIC • সেবা ও ক্লিনিক</span><h3>Connect to care • <span class="bn">চিকিৎসার সাথে যুক্ত হন</span></h3><p>Emergency mode finds nearby hospitals, opens directions, calls 999 and provides a critical-time timer and printable referral. Clinic Kiosk prints a pre-visit summary; Diagnostic Portal offers a private case queue for signed-in clinic accounts.<span class="bn">জরুরি মোড কাছের হাসপাতাল খোঁজে, পথ দেখায়, ৯৯৯-এ কল ও জরুরি সময়ের টাইমার দেয় এবং রেফারেল প্রিন্ট করে। ক্লিনিক কিয়স্কে পরামর্শ-পূর্ব সারাংশ প্রিন্ট হয়; ডায়াগনস্টিক পোর্টালে লগইন করা ক্লিনিক অ্যাকাউন্টের ব্যক্তিগত কেস কিউ থাকে।</span></p></div>
+ <div class="card"><span class="tag">COMMUNITY &amp; FOLLOW-UP • কমিউনিটি ও ফলো-আপ</span><h3>Support the next step • <span class="bn">পরবর্তী পদক্ষেপে সহায়তা</span></h3><p>Health Camp Mode tracks aggregate Good/Watch/Risk counts by camp code. Pharmacy Refill Companion saves private 15- or 30-day reminders and optional browser alerts. KAVIRO supports screening only; it is not a diagnosis or a substitute for emergency care.<span class="bn">হেলথ ক্যাম্প মোড ক্যাম্প কোড অনুযায়ী সামগ্রিক Good/Watch/Risk সংখ্যা রাখে। ফার্মেসি রিফিল সহায়ক ব্যক্তিগত ১৫ বা ৩০ দিনের রিমাইন্ডার ও ঐচ্ছিক ব্রাউজার অ্যালার্ট দেয়। কাভিরো শুধু স্ক্রিনিং সহায়ক—রোগ নির্ণয় বা জরুরি চিকিৎসার বিকল্প নয়।</span></p></div>
 <div class="kav"><img class="brand-showcase" src="Logo.png" alt="KAVIRO heart and ECG emblem" decoding="async"><div class="kv-name">KAVIRO</div><div class="kv-acr">Kardiac Anomaly Vigilance &amp; Incident Rhythm Observation</div></div>
 </section>
 
@@ -1688,6 +1688,7 @@ diagnosticNavButton.title='Diagnostic & Doctor Portal • ডায়াগন�
 const diagnosticNavEnglish=document.createElement('span');diagnosticNavEnglish.className='l1';diagnosticNavEnglish.textContent='Diag Portal';
 const diagnosticNavBangla=document.createElement('span');diagnosticNavBangla.className='l2';diagnosticNavBangla.textContent='পোর্টাল';
 diagnosticNavButton.append(createSidebarIcon(['M7 3h8l4 4v14H5V5a2 2 0 0 1 2-2z','M14 3v5h5','M8 13h2l1.5-2.5L14 16l1.5-3H18']),diagnosticNavEnglish,diagnosticNavBangla);$('#nav').append(diagnosticNavButton);
+$('#nav').append($('#nav [data-v="about"]'));
 $$('#nav button').forEach(b=>b.onclick=()=>go(b.dataset.v));$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));
 // --- card tilt + bg parallax
 document.addEventListener('mousemove',e=>{
@@ -1769,7 +1770,7 @@ function stopLocalAudio(){
   if(localAudioUrl){URL.revokeObjectURL(localAudioUrl);localAudioUrl=''}}
 async function playLocalBangla(text,run){
   spkShow(true,60000,'বাংলা voice তৈরি হচ্ছে');
-  const response=await fetch('/tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
+  const response=await fetch(window.KAVIRO_AI.url('/tts'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text})});
   if(!response.ok){
    let detail='';
    try{const data=await response.json();detail=data.detail||data.error||''}catch{}
@@ -1916,7 +1917,7 @@ async function onFile(f) {
   try {
     const form = new FormData();
     form.append('file', f);
-    const resp = await fetch('/predict/ecg', { method: 'POST', body: form });
+    const resp = await fetch(window.KAVIRO_AI.url('/predict/ecg'), { method: 'POST', body: form });
     const data = await resp.json();
     if (!resp.ok) {
       throw new Error(data.detail || data.error || `Request failed (${resp.status}).`);
@@ -2384,7 +2385,7 @@ function mSearch(force){const q=$('#mq').value.trim().toLowerCase();
  if(q.length<2&&!force)return;
  const hit=Object.keys(MED).find(k=>MED[k].n.toLowerCase().includes(q)||k.includes(q));
  if(hit)mShow(mcard(hit),'search');
- else if(q.length>=3||force)mShow('<div class="card mcard warn"><h4>Not yet registered • এখনো নিবন্ধিত নয়</h4></div>','search')}
+ else if(q.length>=3||force)mShow('','search')}
 $('#mq').addEventListener('input',()=>mSearch());
 $('#mq').addEventListener('keydown',e=>{if(e.key==='Enter')mSearch(true)});
 
@@ -2433,7 +2434,7 @@ function hDraw(anim){const box=$('#hlist');if(!HLIST)HLIST=HDEF;
 async function hQuery(me){
  const ctl=new AbortController(),t=setTimeout(()=>ctl.abort(),32000);
  try{
-  const r=await fetch('/hospitals/nearby',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(me),signal:ctl.signal});
+  const r=await fetch(window.KAVIRO_AI.url('/hospitals/nearby'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(me),signal:ctl.signal});
   const data=await r.json();
   if(!r.ok)throw new Error(data.detail||'Nearby hospital search failed.');
   if(!Array.isArray(data.elements))throw new Error('Hospital search response is invalid.');
